@@ -74,5 +74,9 @@ export default function CaseStudyPage({ params }) {
 
   if (!project || !study) notFound();
 
-  return <CaseStudy project={project} study={study} />;
+  return (
+    <div className="page-shell case-study-page">
+      <CaseStudy project={project} study={study} />
+    </div>
+  );
 }

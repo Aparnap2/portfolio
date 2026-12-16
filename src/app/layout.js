@@ -1,5 +1,7 @@
 import './globals.css';
 import { inter, jetBrainsMono } from './fonts';
+import SiteHeader from './component/layout/SiteHeader';
+import { Footer } from './component/footer';
 
 const SITE_URL = 'https://aparnapradhanportfolio.netlify.app';
 const SITE_NAME = 'Aparna Pradhan';
@@ -94,9 +96,11 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <SiteHeader />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );

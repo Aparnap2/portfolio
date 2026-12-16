@@ -232,12 +232,12 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--color-accent-strong);
+  background: #5558e6;
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #7077f7;
+  background: #6265ee;
   box-shadow: var(--shadow-glow);
 }
 
@@ -292,6 +292,7 @@ a:hover {
   max-width: 80rem;
   margin: 0 auto;
   padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem) 0;
+  scroll-margin-top: 4.5rem;
 }
 
 .section-head {
@@ -550,7 +551,8 @@ a:hover {
   gap: 0.25rem;
 }
 
-.hero-flow-node li {
+.hero-flow-node li,
+.hero-flow-output li {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -561,6 +563,9 @@ a:hover {
 .hero-flow-arrow {
   color: var(--color-text-tertiary);
   padding-left: 1.5rem;
+  transform: rotate(90deg);
+  transform-origin: center;
+  align-self: flex-start;
 }
 
 .hero-metrics {
@@ -631,6 +636,14 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 1rem 0;
+}
+
+.flagship-card-compact {
+  align-self: start;
+}
+
+.flagship-card-compact .work-preview-shot {
+  margin-top: 1rem;
 }
 
 .flagship-card {
@@ -764,6 +777,7 @@ a:hover {
 }
 
 .workflow-tab {
+  min-height: 44px;
   border: 1px solid var(--color-border-subtle);
   background: var(--color-bg-elevated);
   color: var(--color-text-secondary);
@@ -796,6 +810,7 @@ a:hover {
 }
 
 .workflow-node {
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -875,6 +890,10 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-text-tertiary);
+}
+
+.workflow-failure h4:not(:first-child) {
+  margin-top: 0.85rem;
 }
 
 .workflow-failure {
@@ -1181,17 +1200,23 @@ a:hover {
   padding: 1rem 1.25rem;
 }
 
-.about-fact h4 {
+.about-fact dt {
   margin: 0 0 0.35rem;
   color: var(--color-text-primary);
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
-.about-fact p {
+.about-fact dd {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
+}
+
+.workflow-meta-grid dd,
+.capability-detail dd {
+  margin: 0;
 }
 
 /* ============================================
@@ -1239,7 +1264,7 @@ a:hover {
 }
 
 .contact-links a {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -1306,6 +1331,12 @@ a:hover {
   gap: 1.25rem;
   grid-template-columns: 1.2fr 1fr;
   align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .explorer {
+    grid-template-columns: 1fr;
+  }
 }
 
 .explorer-mirror {
@@ -1380,6 +1411,7 @@ a:hover {
 
 .case-figure:hover {
   border-color: var(--color-border-emphasis);
+  transform: translateY(-2px);
 }
 
 .case-figure-image {
@@ -1413,6 +1445,11 @@ a:hover {
 /* ============================================
    CASE STUDY
    ============================================ */
+
+.case-study-page {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
 
 .case-study {
   border: 1px solid var(--color-border-subtle);
@@ -1452,10 +1489,13 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-hero .case-study-actions {
+  margin-top: 1rem;
 }
 
 .case-study-meta li {

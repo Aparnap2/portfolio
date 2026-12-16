@@ -172,7 +172,7 @@ const linkStyle = {
   gap: '0.25rem',
 };
 
-function CaseStudy({ record }) {
+function CaseStudy({ record, compact = false }) {
   const project = record.slug;
   const [tab, setTab] = useState('overview');
   const tabRefs = useRef({});
@@ -181,6 +181,40 @@ function CaseStudy({ record }) {
   const tech = record.caseStudy?.tech ?? [];
   const preview =
     record.caseStudy?.figures?.[0] ?? record.caseStudy?.screens?.[0] ?? null;
+
+  if (compact) {
+    return (
+      <article
+        id={`flagship-${project}`}
+        data-project={project}
+        className="flagship-card flagship-card-compact"
+      >
+        <div className="section-overline">{record.project}</div>
+        <h3 className="work-card-title">{record.shortTitle}</h3>
+        <p className="work-card-problem">{record.problem}</p>
+        {preview ? (
+          <div className="work-preview-shot">
+            <Image
+              src={preview.src}
+              alt={preview.alt}
+              width={preview.width}
+              height={preview.height}
+              sizes="(max-width: 900px) 100vw, 480px"
+            />
+          </div>
+        ) : null}
+        <div className="work-card-actions">
+          <Link href={`/work/${project}`} className="btn btn-primary btn-sm">
+            Read the case study →
+          </Link>
+          <a href={record.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+            <Github size={16} strokeWidth={2} aria-hidden="true" />
+            Repository
+          </a>
+        </div>
+      </article>
+    );
+  }
   const tabs = project in WALKTHROUGHS ? TABS : [{ key: 'overview', label: 'Overview + architecture' }];
 
   const handleTabKeyDown = (event) => {
@@ -365,7 +399,7 @@ export default function Flagships() {
   return (
     <div className="work-grid">
       {ordered.map((record) => (
-        <CaseStudy key={record.slug} record={record} />
+        <CaseStudy key={record.slug} record={record} compact={!record.featured} />
       ))}
     </div>
   );

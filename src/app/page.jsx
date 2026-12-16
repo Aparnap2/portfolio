@@ -1,4 +1,3 @@
-import SiteHeader from './component/layout/SiteHeader';
 import Hero from './component/sections/Hero';
 import Work from './component/sections/Work';
 import Capabilities from './component/sections/Capabilities';
@@ -8,12 +7,10 @@ import Lab from './component/sections/Lab';
 import Technology from './component/sections/Technology';
 import About from './component/sections/About';
 import Contact from './component/sections/Contact';
-import { Footer } from './component/footer';
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
       <div className="page-shell">
         <Hero />
         <Work />
@@ -40,7 +37,6 @@ export default function Home() {
         <About />
         <Contact />
       </div>
-      <Footer />
     </>
   );
 }
