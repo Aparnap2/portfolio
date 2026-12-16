@@ -35,6 +35,7 @@ export function WorkflowExplorer() {
   const [stageIndex, setStageIndex] = useState(0);
   const tabRefs = useRef([]);
   const nodeRefs = useRef([]);
+  const detailRef = useRef(null);
 
   const workflow = workflows.find((item) => item.slug === activeSlug) || workflows[0];
   const stages = workflow && Array.isArray(workflow.stages) ? workflow.stages : [];
@@ -55,6 +56,18 @@ export function WorkflowExplorer() {
 
   function selectStage(index) {
     setStageIndex(index);
+  }
+
+  // On narrow screens the detail panel sits below the stage list, so a tap can
+  // update content that is off-screen. Bring it into view; honour reduced
+  // motion and never move the viewport on desktop where both are visible.
+  function revealDetail() {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(min-width: 901px)').matches) return;
+    const element = detailRef.current;
+    if (!element) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   function handleTabKeyDown(event, index) {
@@ -153,7 +166,10 @@ export function WorkflowExplorer() {
                   aria-label={`Stage ${index + 1} of ${stages.length}: ${item.name}`}
                   title={item.name}
                   tabIndex={isActive ? 0 : -1}
-                  onClick={() => selectStage(index)}
+                  onClick={() => {
+                    selectStage(index);
+                    revealDetail();
+                  }}
                   onKeyDown={(event) => handleNodeKeyDown(event, index)}
                 >
                   <span className="workflow-node-index" aria-hidden="true">
@@ -166,7 +182,7 @@ export function WorkflowExplorer() {
           })}
         </div>
 
-        <div className="workflow-detail" id={detailId}>
+        <div className="workflow-detail" id={detailId} ref={detailRef}>
           <div className="workflow-detail-head">
             <p className="workflow-detail-kicker">{workflow.industry}</p>
             <h3 className="workflow-detail-title">{workflow.name}</h3>

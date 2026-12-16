@@ -1596,6 +1596,111 @@ a:hover {
 }
 
 /* ============================================
+   POLISH
+   ============================================ */
+
+body {
+  background:
+    radial-gradient(1100px 520px at 18% -8%, rgba(139, 156, 255, 0.09), transparent 62%),
+    radial-gradient(900px 480px at 95% 8%, rgba(99, 102, 241, 0.07), transparent 60%),
+    var(--color-bg-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-headline {
+    background: linear-gradient(
+      118deg,
+      var(--color-text-primary) 42%,
+      var(--color-accent) 82%,
+      var(--color-accent-tertiary)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.hero-visual {
+  box-shadow: 0 30px 80px -46px var(--color-accent-glow);
+}
+
+.capability-card,
+.principle-card,
+.lab-card,
+.tech-group {
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@media (hover: hover) {
+  .capability-card:hover,
+  .principle-card:hover,
+  .lab-card:hover,
+  .tech-group:hover {
+    border-color: var(--color-border-emphasis);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.workflow-tab:hover,
+.workflow-node:hover {
+  border-color: var(--color-border-emphasis);
+  color: var(--color-text-primary);
+}
+
+.contact-panel {
+  box-shadow: 0 40px 100px -60px var(--color-accent-glow);
+}
+
+@media (max-width: 600px) {
+  .hero-product {
+    padding-top: 1.5rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .section-heading {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+  }
+
+  .section-shell {
+    padding-top: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .hero-actions .btn-lg {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-proof li {
+    font-size: 0.75rem;
+  }
+
+  .case-study-title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .contact-panel {
+    padding: 1.5rem 1rem;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .workflow-tab {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 

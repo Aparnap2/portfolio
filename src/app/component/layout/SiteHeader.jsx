@@ -6,13 +6,14 @@ import { Menu, X } from 'lucide-react';
 import { nav, navCta } from '../../../data/site.mjs';
 
 const SECTION_IDS = nav.map((item) => item.href.replace('#', ''));
-const MOBILE_BREAKPOINT = 768;
+const MOBILE_BREAKPOINT = 900;
 const SPY_OFFSET = 120;
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
   const toggleRef = useRef(null);
+  const mobileMenuRef = useRef(null);
 
   const closeMenu = useCallback((restoreFocus) => {
     setOpen(false);
@@ -50,6 +51,14 @@ export default function SiteHeader() {
     };
   }, [open, closeMenu]);
 
+  // Move focus into the menu when it opens so keyboard and screen-reader
+  // users are not left behind on the toggle.
+  useEffect(() => {
+    if (!open) return;
+    const firstLink = mobileMenuRef.current?.querySelector('a');
+    firstLink?.focus({ preventScroll: true });
+  }, [open]);
+
   // Scroll spy for the four in-page nav destinations only.
   useEffect(() => {
     const updateActive = () => {
@@ -86,7 +95,7 @@ export default function SiteHeader() {
               key={item.href}
               className="site-nav-link"
               href={item.href}
-              aria-current={activeId === item.href.slice(1) ? 'page' : undefined}
+              aria-current={activeId === item.href.slice(1) ? 'location' : undefined}
             >
               {item.label}
             </a>
@@ -111,13 +120,13 @@ export default function SiteHeader() {
       </div>
 
       {open ? (
-        <nav id="site-mobile-menu" className="site-mobile-menu" aria-label="Mobile">
+        <nav ref={mobileMenuRef} id="site-mobile-menu" className="site-mobile-menu" aria-label="Mobile">
           {nav.map((item) => (
             <a
               key={item.href}
               className="site-mobile-link"
               href={item.href}
-              aria-current={activeId === item.href.slice(1) ? 'page' : undefined}
+              aria-current={activeId === item.href.slice(1) ? 'location' : undefined}
               onClick={() => closeMenu(true)}
             >
               {item.label}
