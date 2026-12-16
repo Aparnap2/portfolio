@@ -20,7 +20,6 @@ export default function HonestLabel({ kind, note }) {
   const s = styles[kind] || styles.Demonstration;
   return (
     <span
-      tabIndex={0}
       role="note"
       aria-label={`${s.label}. ${note || ''}`}
       title={note}

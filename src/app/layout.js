@@ -1,109 +1,102 @@
-import { Suspense } from 'react';
-import "./globals.css";
-import { spaceGrotesk, inter, jetBrainsMono } from './fonts';
-import Head from 'next/head';
+import './globals.css';
+import { inter, jetBrainsMono } from './fonts';
+
+const SITE_URL = 'https://aparnapradhanportfolio.netlify.app';
+const SITE_NAME = 'Aparna Pradhan';
+const SITE_TITLE = 'Aparna Pradhan — AI workflow systems';
+const SITE_DESCRIPTION =
+  'Independent AI engineering studio building bounded AI systems inside deterministic, auditable workflows with human-approved actions.';
+const SOCIAL_IMAGE_ALT = 'Aparna Pradhan — AI workflow systems';
 
 export const metadata = {
-  title: "Aparna Pradhan - Applied AI Architect | Forward Deployed Engineer",
-  description: "Applied AI Engineer building FinSight and ClaimOps: bounded AI reasoning inside deterministic, auditable workflows with human-approved actions.",
-  keywords: "AI engineer, agentic AI, LangGraph, forward deployed engineer, workflow automation, AI architecture, production AI systems"
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: '%s · Aparna Pradhan',
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    'AI workflow systems',
+    'AI engineer',
+    'applied AI',
+    'agentic AI',
+    'LangGraph',
+    'workflow automation',
+    'AI architecture',
+    'human-in-the-loop',
+    'auditable AI',
+  ],
+  authors: [
+    {
+      name: 'Aparna Pradhan',
+      url: 'https://www.linkedin.com/in/aparna-pradhan-06b882215/',
+    },
+  ],
+  creator: 'Aparna Pradhan',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: SOCIAL_IMAGE_ALT,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
+  },
+  manifest: '/manifest.webmanifest',
 };
 
-// Critical CSS that will be inlined in head
-const criticalCSS = `
-  /* Add any critical CSS here */
-  body { margin: 0; font-family: var(--font-inter), sans-serif; }
-  * { box-sizing: border-box; }
-
-  /* Smooth scrolling for better UX */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Focus styles for accessibility */
-  *:focus-visible {
-    outline: 2px solid #8B9CFF;
-    outline-offset: 2px;
-  }
-`;
-
-// Preload critical assets
-const PreloadLinks = () => (
-  <>
-    {/* Preload critical fonts */}
-    <link
-      rel="preload"
-      href={`/_next/static/media/${spaceGrotesk.variable.split('--font-')[1]}.woff2`}
-      as="font"
-      type="font/woff2"
-      crossOrigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href={`/_next/static/media/${inter.variable.split('--font-')[1]}.woff2`}
-      as="font"
-      type="font/woff2"
-      crossOrigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href={`/_next/static/media/${jetBrainsMono.variable.split('--font-')[1]}.woff2`}
-      as="font"
-      type="font/woff2"
-      crossOrigin="anonymous"
-    />
-    {/* Preload critical assets */}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-  </>
-);
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0b0d12',
+  colorScheme: 'dark',
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}>
-      <Head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0a0a0f" />
-
-        {/* Critical CSS */}
-        <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
-
-        {/* Preload critical assets */}
-        <PreloadLinks />
-
-        {/* Favicon */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-      </Head>
-
-      <body className="antialiased bg-primary text-text-primary">
-        <Suspense fallback={
-          <div
-            className="flex justify-center items-center h-screen bg-primary"
-            role="status"
-            aria-live="polite"
-            aria-label="Loading portfolio..."
-          >
-            <div className="flex flex-col items-center">
-              <div className="animate-pulse text-2xl font-bold text-primary mb-4">
-                Loading Portfolio
-              </div>
-              <div
-                className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent-primary"
-                aria-hidden="true"
-              ></div>
-              <span className="sr-only">Loading...</span>
-            </div>
-          </div>
-        }>
-          <main id="main-content" tabIndex="-1" className="focus:outline-none">
-            {children}
-          </main>
-        </Suspense>
+    <html lang="en" className={`${inter.variable} ${jetBrainsMono.variable}`}>
+      <body className={`${inter.className} antialiased`}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
       </body>
     </html>
   );

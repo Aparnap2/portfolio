@@ -1,80 +1,45 @@
-'use client';
-
 import { Github, Linkedin } from 'lucide-react';
+import { socials } from '../../../data/site.mjs';
+
+const SOCIAL_URLS = Object.fromEntries(socials.map((social) => [social.label, social.href]));
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
-      <div className="container">
-        <div className="card" style={{ maxWidth: '52rem', margin: '0 auto', textAlign: 'center', padding: '3rem' }}>
-          <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: 'var(--color-accent-gradient)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.5rem',
-            }}
+    <section id="contact" className="section-shell" aria-labelledby="contact-heading">
+      <div className="contact-panel">
+        <h2 id="contact-heading" className="contact-heading">
+          Have a workflow that is still running on manual effort?
+        </h2>
+        <p className="contact-copy">
+          Tell me how the process works today, where it breaks, and what you want to automate.
+          I&apos;ll help assess whether a custom AI-powered system makes sense.
+        </p>
+
+        <div className="contact-actions">
+          <a
+            className="btn btn-primary btn-lg"
+            href={SOCIAL_URLS.LinkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <TargetIcon size={28} color="white" />
-          </div>
+            <Linkedin size={18} strokeWidth={2} aria-hidden="true" />
+            Discuss a Project on LinkedIn
+          </a>
+          <a
+            className="btn btn-secondary btn-lg"
+            href={SOCIAL_URLS.GitHub}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={18} strokeWidth={2} aria-hidden="true" />
+            View GitHub
+          </a>
+        </div>
 
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '0.75rem' }}>
-            Open to Forward Deployed Engineer & Applied AI roles
-          </h2>
-
-          <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2rem', fontSize: '1rem' }}>
-            Seeking FDE and Applied AI positions where I can deploy AI systems into production, integrate with complex environments, and deliver measurable business outcomes.
-          </p>
-
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
-            <a
-              href="https://www.linkedin.com/in/aparna-pradhan-06b882215/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <Linkedin size={18} strokeWidth={2} />
-              Connect on LinkedIn
-            </a>
-          </div>
-
-          <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border-subtle)', flexWrap: 'wrap' }}>
-            <a
-              href="https://github.com/aparnap2"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', textDecoration: 'none' }}
-            >
-              <Github size={16} strokeWidth={2} />
-              GitHub
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/aparna-pradhan-06b882215/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', textDecoration: 'none' }}
-            >
-              <Linkedin size={16} strokeWidth={2} />
-              LinkedIn
-            </a>
-          </div>
+        <div className="contact-links">
+          <span>Email available on request.</span>
         </div>
       </div>
     </section>
-  );
-}
-
-function TargetIcon({ size, color }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2">
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" />
-    </svg>
   );
 }

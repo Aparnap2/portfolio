@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Aparna Pradhan — AI workflow systems">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1118"/>
+      <stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#8b9cff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8b9cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="0.55" stop-color="#8b9cff"/>
+      <stop offset="1" stop-color="#8b9cff" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0 H0 V60" fill="none" stroke="#8b9cff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ink)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1200" height="4" fill="url(#accent)"/>
+
+  <g font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+    <text x="88" y="196" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="18" letter-spacing="3.6" fill="#8b9cff">
+      INDEPENDENT AI ENGINEERING STUDIO
+    </text>
+    <text x="88" y="300" font-size="88" font-weight="600" letter-spacing="-1.5" fill="#f4f5f7">
+      Aparna Pradhan
+    </text>
+    <text x="88" y="360" font-size="36" font-weight="500" fill="#a7aebb">
+      AI workflow systems
+    </text>
+    <rect x="88" y="414" width="88" height="3" rx="1.5" fill="#8b9cff"/>
+    <text x="88" y="472" font-size="24" fill="#9aa3b2">
+      Deterministic controls. Human approval. Auditable execution.
+    </text>
+    <text x="88" y="566" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="18" fill="#5b6270">
+      aparnapradhanportfolio.netlify.app
+    </text>
+  </g>
+
+  <g>
+    <rect x="860" y="96" width="252" height="438" rx="20" fill="#101420" stroke="#8b9cff" stroke-opacity="0.16"/>
+    <g font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="14" fill="#a7aebb">
+      <g stroke="#8b9cff" stroke-opacity="0.3" stroke-width="2">
+        <path d="M898 157 V233"/>
+        <path d="M898 247 V323"/>
+        <path d="M898 337 V413"/>
+      </g>
+      <circle cx="898" cy="150" r="7" fill="#0b0d12" stroke="#8b9cff" stroke-width="2"/>
+      <circle cx="898" cy="240" r="7" fill="#0b0d12" stroke="#8b9cff" stroke-width="2"/>
+      <circle cx="898" cy="330" r="7" fill="#8b9cff"/>
+      <circle cx="898" cy="420" r="7" fill="#0b0d12" stroke="#8b9cff" stroke-width="2"/>
+      <text x="924" y="155">Input</text>
+      <text x="924" y="245">Bounded reasoning</text>
+      <text x="924" y="335" fill="#f4f5f7">Human approval</text>
+      <text x="924" y="425">Audit trail</text>
+    </g>
+  </g>
+</svg>
