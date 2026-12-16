@@ -149,7 +149,7 @@ export function CaseStudy({ project, study }) {
           </section>
         ) : null}
 
-        {listSection('Before automation', asArray(study.before))}
+        {listSection('Workflow gap addressed', asArray(study.before))}
 
         {asArray(study.design).length > 0 ? (
           <section className="case-study-section">

@@ -112,11 +112,11 @@
       "Emulator/ministack integration is Tested at most — never present as live third-party proof.",
       "No production deployment, business-outcome, or performance claims are supported by these records."
     ],
-    "problem": "FP&A teams need variance commentary they can trust: LLMs hallucinate numbers, purely deterministic systems can't explain them.",
+    "problem": "Resolving a settlement discrepancy means gathering evidence from several systems, explaining competing causes, proposing a correction, getting the right authorization, and proving the action worked. The reasoning is hard to trust if a model touches the numbers, and the loop is hard to close when approval and verification are informal.",
     "project": "FinSight",
     "repo": "https://github.com/Aparnap2/Finsight",
     "shortTitle": "FinSight — trusted variance narratives",
-    "tagline": "Financial reconciliation and exception resolution with deterministic controls; the agent investigates and proposes, humans approve auditable actions."
+    "tagline": "Financial discrepancy resolution for a B2B commerce finance team: deterministic reconciliation, evidence-backed investigation, typed proposals, policy-gated human approval, controlled execution, and independent verification."
   },
   "agencyops": {
     "project": "DomainKit — AgencyOps Intelligence (v0.1 MVP)",

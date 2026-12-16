@@ -7,85 +7,94 @@
 
 export const caseStudies = {
   finsight: {
-    slug: 'finsight',
-    name: 'FinSight',
-    repo: 'https://github.com/Aparnap2/Finsight',
+    slug: "finsight",
+    name: "FinSight",
+    repo: "https://github.com/Aparnap2/Finsight",
     tagline:
-      'Financial reconciliation and exception resolution with deterministic controls; the agent investigates and proposes, humans approve auditable actions.',
+      "Financial discrepancy resolution for a B2B commerce finance team: deterministic reconciliation, evidence-backed investigation, typed proposals, policy-gated human approval, controlled execution, and independent verification.",
     problem:
-      'FP&A teams need variance commentary they can trust: LLMs hallucinate numbers, purely deterministic systems cannot explain them.',
+      "Resolving a settlement discrepancy means gathering evidence from several systems, explaining competing causes, proposing a correction, getting the right authorization, and proving the action worked. The reasoning is hard to trust if a model touches the numbers, and the loop is hard to close when approval and verification are informal.",
     overview:
-      'FinSight separates two jobs that are usually tangled together. Deterministic engines compute every financial figure in Decimal, format those figures as typed assertions, and hand the assertions to a model whose only task is language. Between the engine and the reader sit a seven-stage validation harness, a hard trust boundary, and an audit record written before the AI-facing step.',
+      "FinSight is a single-company internal system built around the Meridian Commerce scenario: a B2B commerce business reconciling Razorpay test-mode settlements against accounting records. The central object is a FinancialSituation, not a transaction. Deterministic engines own every number; the agent gathers evidence and drafts proposals only. A case follows one explicit lifecycle: detect, reconcile, investigate, explain, propose, policy and approval, controlled execution, independent verification, close. Authoritative systems own facts; FinSight owns reasoning state. The scenario is a defined demonstration environment, not a customer deployment.",
     before: [
-      'Variance commentary was written by copying figures between a spreadsheet and a document, one line at a time.',
-      'Every number in the narrative had to be re-checked by hand against the source before it could be sent.',
-      'Reconciliation exceptions surfaced late, when a reviewer happened to notice a figure that did not tie out.',
-      'The explanation and the arithmetic lived in different places, so a reader could not trace a sentence back to a computation.',
-      'A model could produce fluent commentary, but nothing in the process could prove the numbers inside it were real.',
+      "Settlement discrepancies were found by lining up provider, accounting, and expected records by hand.",
+      "Evidence for an explanation lived in several systems, so each case started over.",
+      "A proposed correction had no traceable link to the evidence behind it.",
+      "Authorization was a conversation, not a recorded policy decision bound to a specific proposal.",
+      "Nothing re-read authoritative state after an action, so closed meant someone believed it was done.",
+      "A model could explain a variance, but nothing could prove the numbers inside the explanation were real.",
     ],
     design: [
-      'Deterministic finance engines own all math in Decimal; the model is never given arithmetic to perform (ADR-001, ADR-007).',
-      'A typed assertion pipeline carries verified figures to the renderer, so the model receives facts rather than data to calculate over (ADR-015).',
-      'A seven-stage validation harness runs in order with no stage skippable, ending in an executive-summary circuit breaker (ADR-009).',
-      'A hard trust boundary: verified assertions in, language out. Retrieval is disabled by default (ADR-015).',
-      'Audit-before-AI ordering, so the audit record precedes the AI-facing step it describes (ADR-015).',
-      'Human approval gates any auditable action the system proposes.',
+      "The resolution lifecycle is explicit: detect, reconcile, investigate, explain, propose, policy/approval, execute, verify, close.",
+      "Deterministic finance engines own all math in Decimal; the model is never given arithmetic to perform (ADR-001, ADR-007).",
+      "A typed assertion pipeline carries verified figures to the renderer, so the model receives facts rather than data to calculate over (ADR-015).",
+      "A seven-stage validation harness runs in order with no stage skippable, ending in an executive-summary circuit breaker (ADR-009).",
+      "A hard trust boundary: verified assertions in, language out. Retrieval is disabled by default (ADR-015).",
+      "Audit-before-AI ordering, so the audit record precedes the AI-facing step it describes (ADR-015).",
+      "Policy thresholds are deterministic Meridian business rules: auto below the low threshold only with complete evidence, Finance Manager for the middle band, Director above it.",
+      "Execution is idempotent and bound to the approved proposal; a closed accounting period is never modified.",
+      "Every close is post-verified by independently re-reading authoritative state.",
     ],
     execution: [
-      'Each stage fails closed: a failed assertion blocks rendering instead of producing a caveated summary.',
-      'Model output is validated against a schema on arrival, and rendered figures are cross-checked against engine values after generation (ADR-007).',
-      'CI runs ruff and formatting, a secret-leak scan, a mypy baseline ratchet, and unit plus contract tests.',
-      'The live-model evaluation gate is manual by design and performs no provider calls in CI.',
-      'Exceptions reach the reviewer with the failing rule named, so the conversation starts from a specific disagreement.',
+      "Settlement, accounting, and expected records are reconciled deterministically into a durable FinancialSituation.",
+      "Investigation collects hash-verified evidence and tests competing hypotheses.",
+      "A typed resolution proposal is bound to the evidence behind it.",
+      "Deterministic policy selects auto, manager, or director authorization, and a human approves where policy requires it.",
+      "Execution runs through an idempotent boundary inside the permitted test environment.",
+      "Authoritative state is re-read independently, and the case closes only after verification.",
     ],
     failure: [
-      'Stage failures are classified hard or soft, and a hard failure stops the pipeline at that stage.',
-      'A post-render arithmetic mismatch discards the generated text rather than shipping it with a caveat.',
-      'The executive-summary circuit breaker prevents a summary from being emitted when upstream validation did not complete.',
-      'Output that fails schema validation returns to the previous stage; nothing is repaired by re-prompting until it happens to parse.',
-      'Missing evidence is reported as missing, because there is no fallback path that fabricates a figure.',
+      "A closed accounting period is a hard block: the situation cannot move into execution.",
+      "A duplicate action is rejected by idempotency before it can run twice.",
+      "Policy fails closed: missing authorization or an out-of-policy amount does not execute.",
+      "A case that cannot be verified does not close.",
+      "Stage failures in the validation harness are classified hard or soft, and a hard failure stops the pipeline.",
+      "A post-render arithmetic mismatch discards the generated text rather than shipping it with a caveat.",
+      "Missing evidence is reported as missing; no fallback path fabricates a figure.",
     ],
     human: [
-      'A human approves every auditable action the system proposes.',
-      'Reviewers work from the failing rule and the source figures, not from a model narrative.',
-      'Escalation is a recorded state with an owner rather than an email thread.',
-      'Human sign-off is what allows commentary to leave the system.',
-      'The system can propose and explain, but only a person can release an action.',
+      "A human approves every consequential action; auto-approval is limited to the lowest threshold with complete evidence.",
+      "Slack is the approval channel, never the authority; the policy engine is the authority.",
+      "Approval is bound to the specific proposal it approved.",
+      "The model never approves and never executes.",
+      "Reviewers work from the failing rule and the source figures, not from a model narrative.",
     ],
     demonstrates: [
-      'A deterministic core with a probabilistic surface: the model cannot introduce a number.',
-      'Typed assertions as the only channel between computation and language.',
-      'A validation harness that cannot skip a stage.',
-      'A trust boundary enforced by pipeline shape rather than prompt instruction.',
-      'Retrieval defaulting to off, recorded as policy rather than left implicit.',
+      "A controlled financial-resolution loop with an explicit lifecycle and verification before close.",
+      "Deterministic money math with a language model confined to evidence gathering and narrative.",
+      "Policy-gated human approval bound to a typed proposal.",
+      "Idempotent execution and independent post-action verification.",
+      "A trust boundary enforced by pipeline shape rather than prompt instruction.",
     ],
     notProven: [
-      'Live-model evaluation is In progress: the manual eval gate has not produced recorded results.',
-      'FS-231 figures are omitted because the cited golden path, units, and arithmetic could not be verified.',
-      'Emulator and ministack integration is Tested at most, never live third-party proof.',
-      'No production deployment, business outcome, or performance claim is supported by the records.',
-      'Per-module enforcement of the LLM-free finance layer still needs a code-level audit before it can be called enforced.',
+      "Live-model evaluation is In progress: the manual eval gate has not produced recorded results.",
+      "FS-231 figures are omitted because the cited golden path, units, and arithmetic could not be verified.",
+      "Emulator and ministack integration is Tested at most, never live third-party proof.",
+      "No production deployment, business outcome, or performance claim is supported by the records.",
+      "Per-module enforcement of the LLM-free finance layer still needs a code-level audit before it can be called enforced.",
+      "The Meridian Commerce scenario is a defined demonstration environment using Razorpay test mode; it is not a customer deployment or a measured business outcome.",
     ],
     tech: [
-      'Python',
-      'Pydantic',
-      'Decimal arithmetic',
-      'Structured outputs',
-      'LLM APIs',
-      'pytest',
-      'mypy',
-      'ruff',
-      'GitHub Actions',
-      'Docker',
+      "Python",
+      "Pydantic",
+      "Decimal arithmetic",
+      "Structured outputs",
+      "LLM APIs",
+      "pytest",
+      "mypy",
+      "ruff",
+      "GitHub Actions",
+      "Docker",
     ],
-    decisions: ['ADR-001', 'ADR-007', 'ADR-009', 'ADR-015'],
+    decisions: ["ADR-001", "ADR-007", "ADR-009", "ADR-015"],
     limits: [
-      'Live-model evaluation is In progress (manual gate, never CI) — do not present FinSight as model-qualified.',
-      'FS-231 financial figures are omitted from v1: the cited golden path was not found in tests/, and units, arithmetic, and dated results are unverified.',
-      'Emulator and ministack integration are Tested at most — never present as live third-party proof.',
-      'No production deployment, business-outcome, or performance claims are supported by these records.',
+      "Live-model evaluation is In progress (manual gate, never CI) — do not present FinSight as model-qualified.",
+      "FS-231 financial figures are omitted from v1: the cited golden path was not found in tests/, and units, arithmetic, and dated results are unverified.",
+      "Emulator and ministack integration are Tested at most — never present as live third-party proof.",
+      "No production deployment, business-outcome, or performance claims are supported by these records.",
     ],
   },
+
   claimops: {
     slug: 'claimops',
     name: 'ClaimOps AI',
@@ -164,6 +173,7 @@ export const caseStudies = {
       'Parser corpus figures are Tested at most until the v1 evaluation report and dated runs are verified.',
       'Postgres, row-level security, and Mockoon contracts are emulator and CI-scoped; managed-cloud qualification is Blocked pending project and billing decisions.',
       'No production deployment, business-outcome, or performance claims are supported by these records.',
+      'Claim cases and the parser corpus are synthetic fixtures, not real claim records.',
     ],
   },
   "agencyops": {
@@ -371,7 +381,8 @@ export const caseStudies = {
   "limits": [
     "Working vertical slice, not production ready.",
     "No exactly-once delivery claim.",
-    "No certification or independent human verification claim."
+    "No certification or independent human verification claim.",
+    "The demo environment uses simulator-issued identity and Mockoon stand-ins; it is not a production deployment."
   ]
 },
   "procureai": {
@@ -439,7 +450,8 @@ export const caseStudies = {
   ],
   "limits": [
     "Internal B2B platform; not a multi-tenant product.",
-    "No public pricing, customer, or deployment claims."
+    "No public pricing, customer, or deployment claims.",
+    "Demo data is seeded sample data (for example a 20-product seed database)."
   ]
 },
   "flowbench": {
@@ -499,7 +511,8 @@ export const caseStudies = {
   ],
   "limits": [
     "Pre-alpha; no benchmark results.",
-    "Does not claim n8n is cheaper or more reliable."
+    "Does not claim n8n is cheaper or more reliable.",
+    "The benchmark workload is synthetic."
   ]
 }
 };

@@ -47,7 +47,7 @@ Rebuild the portfolio as a workflow-focused AI engineering studio while preservi
 - [x] `page.jsx` server composition.
 - [x] `SiteHeader` client island with Work/Capabilities/Engineering/About + Discuss a Project; accessible mobile menu.
 - [x] Hero: "Complex workflows. Intelligent systems. Less manual work." + workflow transformation visual + CTA pair.
-- [x] Selected Work: two evidence-backed flagship cards + walkthrough tabs + case-study links.
+- [x] Selected Work: seven project cards on the homepage (five featured: AgencyOps, LedgerOps, ITSM, FinSight, ProcureAI; two secondary: ClaimOps, FlowBench) + walkthrough tabs for FinSight/ClaimOps + case-study links for all seven.
 - [x] Capabilities: 5 workflow categories.
 - [x] Engineering: 6 principles + AI/deterministic architecture visual.
 - [x] Concept Lab: preserve demos, reposition.
@@ -79,7 +79,7 @@ Rebuild the portfolio as a workflow-focused AI engineering studio while preservi
 - FinSight 7-stage walkthrough: focus moves, gate blocks Next, approve/reject/reset all work.
 - ClaimOps 6-stage: confidence 0.85 quarantine, validation failures, read-only actions, reset.
 - Workflow explorer: all 6 workflows selectable, all 7 stages reachable, state resets cleanly.
-- Case-study routes render for both slugs; metadata present; no fabricated claims.
+- Case-study routes render for all seven slugs; metadata present; no fabricated claims.
 - 390px no horizontal overflow; 1440px composition intact.
 - LinkedIn canonical; no email invented.
 

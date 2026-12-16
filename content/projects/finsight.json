@@ -1,7 +1,7 @@
 {
   "project": "FinSight",
   "repo": "https://github.com/Aparnap2/Finsight",
-  "tagline": "Financial reconciliation and exception resolution with deterministic controls; the agent investigates and proposes, humans approve auditable actions.",
+  "tagline": "Financial discrepancy resolution for a B2B commerce finance team: deterministic reconciliation, evidence-backed investigation, typed proposals, policy-gated human approval, controlled execution, and independent verification.",
   "sourceRef": "main",
   "syncedAt": "2026-12-16",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",

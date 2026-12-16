@@ -9,9 +9,9 @@ export default function Work() {
           Five featured projects, one discipline
         </h2>
         <p className="section-lede">
-          Each featured project is documented in public architecture decision records: what was
-          built, what the tests actually cover, and what remains unproven. Open a card to walk its
-          stages, or read the full case study.
+          Each featured project is documented through public project documentation and engineering
+          evidence: what was built, what the tests actually cover, and what remains unproven. Open a
+          card to walk its stages, or read the full case study.
         </p>
       </div>
 
