@@ -1,0 +1,44 @@
+{
+  "project": "DomainKit — AgencyOps Intelligence (v0.1 MVP)",
+  "repo": "https://github.com/Aparnap2/agencyops",
+  "tagline": "Event-driven operational intelligence for digital agencies and software studios: durable ingestion, deterministic KPIs and rule findings, a bounded read-only business analyst, and feedback/evaluation export.",
+  "sourceRef": "main",
+  "syncedAt": "2026-12-16",
+  "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
+  "decisions": [
+    {
+      "id": "file-0",
+      "title": "DomainKit — AgencyOps Intelligence (v0.1 MVP)",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://github.com/Aparnap2/agencyops/blob/main/README.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: DomainKit ingests operational events, computes deterministic KPIs and rule findings, and runs a bounded read-only business analyst.",
+      "limits": "Repo docs only; no customer outcome claim."
+    },
+    {
+      "id": "file-1",
+      "title": "DomainKit — Operational Readiness Runbook (v0.2 Pilot)",
+      "sourcePath": "docs/OPERATIONS.md",
+      "sourceUrl": "https://github.com/Aparnap2/agencyops/blob/main/docs/OPERATIONS.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: Operational readiness runbook for event ingestion, worker recovery, and pilot validation.",
+      "limits": "Repo docs only; no deployment claim."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "backend-proof",
+      "type": "log",
+      "url": "https://github.com/Aparnap2/agencyops/blob/main/docs/evidence/backend_proof.txt",
+      "maturity": "Tested",
+      "limits": "Log artifact in repository; not a claim of customer outcome."
+    }
+  ],
+  "limitations": [
+    "Uses a synthetic demo agency.",
+    "LLM mode is optional; deterministic fallback is the default-safe path.",
+    "No production deployment or customer outcome is claimed."
+  ]
+}

@@ -31,7 +31,7 @@
     "evidence": {
       "ci-deterministic": {
         "env": "CI ubuntu-latest (config verified; individual run links not yet recorded)",
-        "limits": "Proves the gates exist and what they cover; does not by itself prove any single run passed \u2014 link dated runs before claiming passes.",
+        "limits": "Proves the gates exist and what they cover; does not by itself prove any single run passed — link dated runs before claiming passes.",
         "maturity": "Tested",
         "scope": "gofmt, go vet, live-secret guards, build-tag isolation, go test ./..., scoped -race, LiteParse live smoke (hard fail), pytest tests/unit, ruff, mypy strict, terraform validate",
         "type": "ci",
@@ -40,7 +40,7 @@
       }
     },
     "limitations": [
-      "Groq qwen3 live-model qualification is In progress (manual gate, not CI) \u2014 do not present as qualified.",
+      "Groq qwen3 live-model qualification is In progress (manual gate, not CI) — do not present as qualified.",
       "Parser corpus figures (45 cases etc.) are Tested at most until the v1 evaluation report and dated runs are verified.",
       "Postgres/RLS and Mockoon contracts are emulator/CI-scoped; managed-cloud qualification is Blocked/Unqualified pending project and billing decisions.",
       "No production deployment, business-outcome, or performance claims are supported by these records."
@@ -48,7 +48,7 @@
     "problem": "Health-insurance claims need evidence-weighing and exception handling where the AI must never approve, deny, or pay.",
     "project": "ClaimOps AI",
     "repo": "https://github.com/Aparnap2/Claim_Ops",
-    "shortTitle": "ClaimOps \u2014 read-only claim investigation",
+    "shortTitle": "ClaimOps — read-only claim investigation",
     "tagline": "Health-insurance claims investigation with bounded AI reasoning and human oversight. The AI investigates; it never approves, denies, or pays."
   },
   "finsight": {
@@ -97,7 +97,7 @@
       },
       "ci-deterministic": {
         "env": "CI ubuntu-latest (config verified; individual run links not yet recorded)",
-        "limits": "Proves the gates exist and what they cover; does not by itself prove any single run passed \u2014 link dated runs before claiming passes.",
+        "limits": "Proves the gates exist and what they cover; does not by itself prove any single run passed — link dated runs before claiming passes.",
         "maturity": "Tested",
         "scope": "ruff, ruff format, secret-leak rg gate, mypy baseline ratchet, pytest tests/unit + tests/contract",
         "type": "ci",
@@ -107,15 +107,238 @@
     },
     "historicalNote": "docs/03-system-design/ADR/0001-0005 are earlier overlapping accounts (cognitive-runtime vocabulary). Neither series declares supersession; they are linked as background, not rendered as canonical.",
     "limitations": [
-      "Live-model evaluation is In progress (manual gate, never CI) \u2014 do not present FinSight as model-qualified.",
+      "Live-model evaluation is In progress (manual gate, never CI) — do not present FinSight as model-qualified.",
       "FS-231 financial figures are omitted from v1: the cited golden path was not found in tests/ and units/arithmetic/dated result are unverified.",
-      "Emulator/ministack integration is Tested at most \u2014 never present as live third-party proof.",
+      "Emulator/ministack integration is Tested at most — never present as live third-party proof.",
       "No production deployment, business-outcome, or performance claims are supported by these records."
     ],
-    "problem": "FP&A teams need variance commentary they can trust: LLMs hallucinate numbers, purely deterministic systems can't explain them.",
+    "problem": "Resolving a settlement discrepancy means gathering evidence from several systems, explaining competing causes, proposing a correction, getting the right authorization, and proving the action worked. The reasoning is hard to trust if a model touches the numbers, and the loop is hard to close when approval and verification are informal.",
     "project": "FinSight",
     "repo": "https://github.com/Aparnap2/Finsight",
-    "shortTitle": "FinSight \u2014 trusted variance narratives",
-    "tagline": "Financial reconciliation and exception resolution with deterministic controls; the agent investigates and proposes, humans approve auditable actions."
+    "shortTitle": "FinSight — trusted variance narratives",
+    "tagline": "Financial discrepancy resolution for a B2B commerce finance team: deterministic reconciliation, evidence-backed investigation, typed proposals, policy-gated human approval, controlled execution, and independent verification."
+  },
+  "agencyops": {
+    "project": "DomainKit — AgencyOps Intelligence (v0.1 MVP)",
+    "repo": "https://github.com/Aparnap2/agencyops",
+    "tagline": "Event-driven operational intelligence for digital agencies and software studios: durable ingestion, deterministic KPIs and rule findings, a bounded read-only business analyst, and feedback/evaluation export.",
+    "problem": "Agencies need operational visibility from fragmented events without every metric being model-guessed.",
+    "contributions": [
+      "Event inbox deduplicates on event_id and retries are bounded.",
+      "KPIs and rule findings are deterministic, not model output.",
+      "The business analyst holds at most 5 read-only tools and falls back to deterministic behavior when the model is unavailable.",
+      "Evidence is DB-verified before a finding is reported; feedback and evaluation cases are persisted."
+    ],
+    "limitations": [
+      "Uses a synthetic demo agency.",
+      "LLM mode is optional; deterministic fallback is the default-safe path.",
+      "No production deployment or customer outcome is claimed."
+    ],
+    "decisions": {
+      "file-0": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: DomainKit ingests operational events, computes deterministic KPIs and rule findings, and runs a bounded read-only business analyst.",
+        "limits": "Repo docs only; no customer outcome claim."
+      },
+      "file-1": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: Operational readiness runbook for event ingestion, worker recovery, and pilot validation.",
+        "limits": "Repo docs only; no deployment claim."
+      }
+    },
+    "evidence": {
+      "backend-proof": {
+        "id": "backend-proof",
+        "type": "log",
+        "url": "https://github.com/Aparnap2/agencyops/blob/main/docs/evidence/backend_proof.txt",
+        "maturity": "Tested",
+        "limits": "Log artifact in repository; not a claim of customer outcome."
+      }
+    },
+    "shortTitle": "AgencyOps Intelligence"
+  },
+  "ledgerops": {
+    "project": "LedgerOps",
+    "repo": "https://github.com/Aparnap2/ledgerops",
+    "tagline": "Multi-client document workflow orchestration for accounting firms: intake, OCR and parsing, evidence-backed extraction, deterministic validation, duplicate and exception handling, mandatory human approval, and an append-only audit trail.",
+    "problem": "Accounting firms need document workflows with evidence, human approval, and an append-only audit trail.",
+    "contributions": [
+      "Documents are client-scoped and idempotency-keyed.",
+      "Extraction results carry source provenance.",
+      "Validation rules are deterministic and fail closed.",
+      "Human approval is mandatory; approval snapshots and audit rows are immutable."
+    ],
+    "limitations": [
+      "Real-document extraction accuracy is unproven; only synthetic plumbing corpus exists.",
+      "Product is a pilot-scope workflow, not production-ready.",
+      "Commercial pilots are defined by a plan, not claimed as delivered."
+    ],
+    "decisions": {
+      "file-0": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: LedgerOps is a multi-client document workflow orchestration system for accounting firms.",
+        "limits": "Product scope is pilot; no production deployment claim."
+      },
+      "file-1": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: LedgerOps product scope (frozen).",
+        "limits": "Product scope is pilot; no production deployment claim."
+      }
+    },
+    "evidence": {
+      "e2e-run-summary": {
+        "id": "e2e-run-summary",
+        "type": "doc",
+        "url": "https://github.com/Aparnap2/ledgerops/blob/main/docs/evidence/m4/e2e-run-summary.md",
+        "maturity": "Tested",
+        "limits": "Run summary in repository; not a claim of customer outcome."
+      }
+    },
+    "shortTitle": "LedgerOps"
+  },
+  "itsm": {
+    "project": "Event-Driven, Evidence-First Agentic Security Audit System",
+    "repo": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform",
+    "tagline": "Ingests security events from AWS CloudTrail, pgAudit, GitHub, and identity or approval sources; preserves immutable evidence; runs deterministic detection and policy evaluation; selectively invokes bounded agentic investigation; and produces an auditable evidence bundle for a human reviewer.",
+    "problem": "Security audit investigations need durable, evidence-first processing where the LLM proposes and policy code authorizes.",
+    "contributions": [
+      "PostgreSQL stores inbox, source events, and outbox atomically.",
+      "The consumer is idempotent and re-validates tenant on each message.",
+      "Detection and policy evaluation are deterministic; the agent only investigates.",
+      "The agent holds read-only, bounded tools; policy controls actions."
+    ],
+    "limitations": [
+      "Working vertical slice, not production ready.",
+      "No exactly-once delivery claim.",
+      "No certification or independent human verification claim."
+    ],
+    "decisions": {
+      "file-0": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: Event-Driven, Evidence-First Agentic Security Audit System.",
+        "limits": "Repo docs only; not production ready."
+      },
+      "file-1": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR-0002 Inbox/Outbox durable publishing over a message broker.",
+        "limits": "Accepted ADR."
+      },
+      "file-2": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR-0005 Deny-by-default deterministic policy engine.",
+        "limits": "Accepted ADR."
+      },
+      "file-3": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR-0009 Event sourcing and evidence preservation.",
+        "limits": "Accepted ADR."
+      },
+      "file-4": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR-0010 Selective agentic reasoning.",
+        "limits": "Accepted ADR."
+      }
+    },
+    "evidence": {
+      "release-qualification": {
+        "id": "release-qualification",
+        "type": "doc",
+        "url": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/release-qualification.md",
+        "maturity": "Tested",
+        "limits": "Qualification document in repository; not a claim of production readiness."
+      }
+    },
+    "shortTitle": "ITSM Self-Healing Audit"
+  },
+  "procureai": {
+    "project": "ProcureAI — B2B Internal Procurement Platform",
+    "repo": "https://github.com/Aparnap2/SupportPilot",
+    "tagline": "B2B internal procurement platform: AI agents handle purchase requests, manager approvals, budget tracking, and procurement support via natural language and Generative UI components.",
+    "problem": "Procurement needs natural-language interaction with structured GenUI across purchase requests, approvals, and budgets.",
+    "contributions": [
+      "A LangGraph supervisor routes intents to bounded agents.",
+      "GenUI components render structured results and confirmations.",
+      "Idempotency keys guard every mutation.",
+      "Observability is enabled by default with tracing."
+    ],
+    "limitations": [
+      "Internal B2B platform; not a multi-tenant product.",
+      "No public pricing, customer, or deployment claims."
+    ],
+    "decisions": {
+      "file-0": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ProcureAI - B2B Internal Procurement Platform.",
+        "limits": "Internal B2B platform; not a multi-tenant product."
+      },
+      "file-1": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: Architecture Decision Records (ADR).",
+        "limits": "Accepted ADRs."
+      },
+      "file-2": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR 002 Generative UI via LangGraph Native Pattern.",
+        "limits": "Accepted ADR."
+      },
+      "file-3": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR 003 Hybrid Semantic + Keyword Search.",
+        "limits": "Accepted ADR."
+      },
+      "file-4": {
+        "maturity": "Implemented",
+        "summary": "Curated summary: ADR 004 Provider-Agnostic LLM via OpenAI Compatibility.",
+        "limits": "Accepted ADR."
+      }
+    },
+    "evidence": {
+      "agent-core-running": {
+        "id": "agent-core-running",
+        "type": "doc",
+        "url": "https://github.com/Aparnap2/SupportPilot/blob/main/apps/agent-core/AGENT_CORE_RUNNING.md",
+        "maturity": "Tested",
+        "limits": "Status document in repository; not a claim of deployment."
+      }
+    },
+    "shortTitle": "ProcureAI Procurement"
+  },
+  "flowbench": {
+    "project": "FlowBench",
+    "repo": "https://github.com/Aparnap2/flowbench",
+    "tagline": "Open-source benchmark that compares visual workflow automation (n8n) against custom-coded automation (Python) on the same business workflow, measuring cost per independently verified business outcome.",
+    "problem": "Teams need a common economic measure for automation choices.",
+    "contributions": [
+      "A shared workload and domain rules are generated once.",
+      "Two implementations are built against the same dataset and services.",
+      "A verifier checks the final business state independently.",
+      "Fault scenarios are applied to measure recovery and reliability."
+    ],
+    "limitations": [
+      "Pre-alpha; no benchmark results.",
+      "Does not claim n8n is cheaper or more reliable."
+    ],
+    "decisions": {
+      "file-0": {
+        "maturity": "In progress",
+        "summary": "Curated summary: FlowBench README (pre-alpha scaffolding; no benchmark results yet).",
+        "limits": "Pre-alpha; no benchmark claims."
+      },
+      "file-1": {
+        "maturity": "In progress",
+        "summary": "Curated summary: FlowBench MVP implementation plan (pre-alpha scaffolding).",
+        "limits": "Pre-alpha; no benchmark claims."
+      }
+    },
+    "evidence": {
+      "readme": {
+        "id": "readme",
+        "type": "doc",
+        "url": "https://github.com/Aparnap2/flowbench/blob/main/README.md",
+        "maturity": "In progress",
+        "limits": "Pre-alpha; no benchmark results yet."
+      }
+    },
+    "shortTitle": "FlowBench"
   }
 }

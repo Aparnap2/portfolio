@@ -1,0 +1,7 @@
+flowchart LR
+  A[Detect and reconcile] --> B[Investigate and propose]
+  B --> C{Policy and approval}
+  C -->|Auto| D[Execute and verify]
+  C -->|Human approves| D
+  D -->|Not verified| B
+  D --> E[Close situation]

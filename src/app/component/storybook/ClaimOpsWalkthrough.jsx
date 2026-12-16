@@ -86,7 +86,7 @@ export default function ClaimOpsWalkthrough() {
             {CLAIM.documents.map((d) => (
               <p key={d.id} style={row}>
                 <strong style={{ color: 'var(--color-text-primary)' }}>{d.id}</strong> · confidence{' '}
-                <span style={{ fontFamily: 'var(--font-mono)', color: d.confidence >= CLAIM.gate ? 'var(--color-success)' : 'var(--color-warning)', fontWeight: 600 }}>{d.confidence.toFixed(2)}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: d.confidence >= CLAIM.gate ? 'var(--color-success)' : 'var(--color-warning)', fontWeight: 600 }}>{d.confidence}</span>
                 <br />
                 <span style={dim}>{d.extraction}</span>
               </p>
@@ -95,7 +95,7 @@ export default function ClaimOpsWalkthrough() {
         )}
         {stage === 2 && (
           <div>
-            <p style={row}><WarnIcon /> Below-gate document: {lowConf.map((d) => `${d.id} (${d.confidence.toFixed(2)} < ${CLAIM.gate})`).join(', ')} — routed to human review, never auto-trusted.</p>
+            <p style={row}><WarnIcon /> Below-gate document: {lowConf.map((d) => `${d.id} (${d.confidence} < ${CLAIM.gate})`).join(', ')} — routed to human review, never auto-trusted.</p>
             <p style={row}><WarnIcon /> Missing required evidence: {CLAIM.missing[0]} — blocks any finding until supplied.</p>
           </div>
         )}

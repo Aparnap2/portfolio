@@ -10,23 +10,20 @@
     "start": "next start",
     "lint": "next lint",
     "sync-content": "node scripts/sync-content.mjs",
-    "sync-content:strict": "STRICT_SYNC=1 node scripts/sync-content.mjs"
+    "sync-content:strict": "STRICT_SYNC=1 node scripts/sync-content.mjs",
+    "test": "node --test",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.0",
     "framer-motion": "^12.11.0",
     "lucide-react": "^0.441.0",
     "next": "14.2.35",
     "react": "^18",
     "react-dom": "^18",
-    "react-icons": "^5.5.0",
-    "react-markdown": "^9.1.0",
-    "remark-gfm": "^4.0.1",
-    "sharp": "^0.34.5",
-    "tailwind-merge": "^2.2.1"
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.57.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

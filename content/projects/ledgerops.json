@@ -1,0 +1,44 @@
+{
+  "project": "LedgerOps",
+  "repo": "https://github.com/Aparnap2/ledgerops",
+  "tagline": "Multi-client document workflow orchestration for accounting firms: intake, OCR and parsing, evidence-backed extraction, deterministic validation, duplicate and exception handling, mandatory human approval, and an append-only audit trail.",
+  "sourceRef": "main",
+  "syncedAt": "2026-12-16",
+  "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
+  "decisions": [
+    {
+      "id": "file-0",
+      "title": "LedgerOps",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://github.com/Aparnap2/ledgerops/blob/main/README.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: LedgerOps is a multi-client document workflow orchestration system for accounting firms.",
+      "limits": "Product scope is pilot; no production deployment claim."
+    },
+    {
+      "id": "file-1",
+      "title": "LedgerOps — Product Scope (frozen)",
+      "sourcePath": "docs/PRODUCT_SCOPE.md",
+      "sourceUrl": "https://github.com/Aparnap2/ledgerops/blob/main/docs/PRODUCT_SCOPE.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: LedgerOps product scope (frozen).",
+      "limits": "Product scope is pilot; no production deployment claim."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e2e-run-summary",
+      "type": "doc",
+      "url": "https://github.com/Aparnap2/ledgerops/blob/main/docs/evidence/m4/e2e-run-summary.md",
+      "maturity": "Tested",
+      "limits": "Run summary in repository; not a claim of customer outcome."
+    }
+  ],
+  "limitations": [
+    "Real-document extraction accuracy is unproven; only synthetic plumbing corpus exists.",
+    "Product is a pilot-scope workflow, not production-ready.",
+    "Commercial pilots are defined by a plan, not claimed as delivered."
+  ]
+}

@@ -1,0 +1,30 @@
+const SITE_URL = 'https://aparnapradhanportfolio.netlify.app';
+
+/**
+ * App Router sitemap route — served at /sitemap.xml
+ * @returns {import('next').MetadataRoute.Sitemap}
+ */
+export default function sitemap() {
+  const lastModified = new Date();
+
+  return [
+    {
+      url: `${SITE_URL}/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 1,
+    },
+    {
+      url: `${SITE_URL}/work/finsight`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/work/claimops`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+  ];
+}
