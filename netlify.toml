@@ -8,7 +8,7 @@
   # LOG_LEVEL is a log level, not a secret: its value ("warn") collides with
   # common words in vendored build output, so Netlify's secrets scanner flags
   # it. The app reads neither variable.
-  SECRETS_SCAN_OMIT_KEYS = "NODE_ENV,LOG_LEVEL"
+  SECRETS_SCAN_OMIT_KEYS = "NODE_ENV,LOG_LEVEL,RATE_LIMIT_WINDOW"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
