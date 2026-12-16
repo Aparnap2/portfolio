@@ -8,7 +8,9 @@
 
 # testing
 /coverage
-src/data/*
+playwright-report/
+test-results/
+src/data/profile.json
 # next.js
 /.next/
 /out/
@@ -21,6 +23,7 @@ src/data/*
 *.pem
 
 # debug
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
