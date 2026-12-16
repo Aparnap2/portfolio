@@ -15,6 +15,35 @@ Secondary engineering archive:
 - **ClaimOps AI** — governed health-insurance claims investigation.
 - **FlowBench** — open-source benchmark (pre-alpha scaffolding; no benchmark results yet).
 
+## Architecture
+
+The site is static-first: server-rendered pages, with client islands only where interaction is required.
+
+```mermaid
+flowchart TD
+  U[Upstream repository files] -->|Allowlisted paths only| S[sync-content at build time]
+  S --> V[Validate structure and scan for secrets]
+  V -->|Valid| M[Merge with curated overlay]
+  V -->|Invalid| L[Keep last-good JSON]
+  L --> M
+  M --> P[Static project records]
+  P --> R[Server-rendered pages and client islands]
+```
+
+The workflow pattern the projects share, shown as the FinSight resolution loop:
+
+```mermaid
+flowchart LR
+  A[Detect and reconcile] --> B[Investigate and propose]
+  B --> C{Policy and approval}
+  C -->|Auto| D[Execute and verify]
+  C -->|Human approves| D
+  D -->|Not verified| B
+  D --> E[Close situation]
+```
+
+Diagram sources live in `docs/diagrams/`.
+
 ## What the site demonstrates
 
 - Five featured projects, each with a dedicated case study page.

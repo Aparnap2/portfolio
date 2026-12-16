@@ -1122,6 +1122,36 @@ a:hover {
    ABOUT
    ============================================ */
 
+.about-intro {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.about-photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  object-fit: cover;
+}
+
+.about-intro-copy p + p {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 11rem;
+  }
+}
+
 .about-grid {
   display: grid;
   gap: 1rem;
@@ -1327,6 +1357,57 @@ a:hover {
 
 .flow-dash {
   stroke-dasharray: 6 4;
+}
+
+/* ============================================
+   CASE STUDY MEDIA
+   ============================================ */
+
+.case-media-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.case-figure {
+  margin: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  overflow: hidden;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.case-figure:hover {
+  border-color: var(--color-border-emphasis);
+}
+
+.case-figure-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-figure figcaption {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.work-preview-shot {
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-primary);
+}
+
+.work-preview-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ============================================

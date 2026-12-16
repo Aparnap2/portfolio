@@ -7,6 +7,7 @@
 // that were authored with it — nothing here summarises, rounds, or invents.
 
 import { Fragment } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const SITE_PATH_HOME = '/#work';
@@ -45,6 +46,31 @@ function collectMaturityLabels(decisions, evidence) {
   }
 
   return Array.from(labels).sort((left, right) => rankOf(left) - rankOf(right));
+}
+
+function mediaSection(heading, items) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="case-study-section">
+      <h2>{heading}</h2>
+      <div className="case-media-grid">
+        {items.map((item) => (
+          <figure className="case-figure" key={item.src}>
+            <Image
+              className="case-figure-image"
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              sizes="(max-width: 900px) 100vw, 640px"
+            />
+            {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function listSection(heading, items, ordered = false) {
@@ -148,6 +174,9 @@ export function CaseStudy({ project, study }) {
             <p>{study.problem}</p>
           </section>
         ) : null}
+
+        {mediaSection('Architecture diagrams', asArray(study.figures))}
+        {mediaSection('Screens', asArray(study.screens))}
 
         {listSection('Workflow gap addressed', asArray(study.before))}
 

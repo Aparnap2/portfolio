@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { caseStudies, caseStudySlugs } from '../src/data/caseStudies.mjs';
 import { workflows, WORKFLOW_STAGE_NAMES } from '../src/data/workflows.mjs';
 import { capabilities } from '../src/data/capabilities.mjs';
@@ -49,6 +49,22 @@ test('capabilities are the five required workflow categories', () => {
 test('engineering principles are the six required principles', () => {
   assert.equal(principles.length, 6);
   assert.equal(principles[0].title, 'Deterministic controls around probabilistic AI');
+});
+
+test('case-study media has alt text, dimensions, and real files', () => {
+  const publicDir = new URL('../public/', import.meta.url);
+  let count = 0;
+  for (const study of Object.values(caseStudies)) {
+    for (const item of [...(study.screens ?? []), ...(study.figures ?? [])]) {
+      count += 1;
+      assert.ok(item.src && item.src.startsWith('/'), `${study.slug}: media src`);
+      assert.ok(item.alt && item.alt.length > 10, `${study.slug}: media alt text`);
+      assert.ok(item.caption, `${study.slug}: media caption`);
+      assert.ok(item.width > 0 && item.height > 0, `${study.slug}: media dimensions`);
+      assert.ok(existsSync(new URL(item.src.replace(/^\//, ''), publicDir)), `${study.slug}: missing file ${item.src}`);
+    }
+  }
+  assert.ok(count >= 8, `expected at least 8 media items, found ${count}`);
 });
 
 test('no forbidden claims or emails in data modules', () => {

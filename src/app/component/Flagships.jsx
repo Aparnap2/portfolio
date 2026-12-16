@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Github, ShieldCheck } from 'lucide-react';
 import { projects } from '../../lib/content.mjs';
@@ -178,6 +179,8 @@ function CaseStudy({ record }) {
   const Walkthrough = WALKTHROUGHS[project];
   const panelId = `${project}-panel`;
   const tech = record.caseStudy?.tech ?? [];
+  const preview =
+    record.caseStudy?.figures?.[0] ?? record.caseStudy?.screens?.[0] ?? null;
   const tabs = project in WALKTHROUGHS ? TABS : [{ key: 'overview', label: 'Overview + architecture' }];
 
   const handleTabKeyDown = (event) => {
@@ -204,6 +207,18 @@ function CaseStudy({ record }) {
       <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.65, margin: '0 0 1.25rem', maxWidth: '60ch' }}>
         {record.problem}
       </p>
+
+      {preview ? (
+        <div className="work-preview-shot">
+          <Image
+            src={preview.src}
+            alt={preview.alt}
+            width={preview.width}
+            height={preview.height}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
+        </div>
+      ) : null}
 
       <div
         role="tablist"

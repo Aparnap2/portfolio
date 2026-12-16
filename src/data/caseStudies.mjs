@@ -16,6 +16,16 @@ export const caseStudies = {
       "Resolving a settlement discrepancy means gathering evidence from several systems, explaining competing causes, proposing a correction, getting the right authorization, and proving the action worked. The reasoning is hard to trust if a model touches the numbers, and the loop is hard to close when approval and verification are informal.",
     overview:
       "FinSight is a single-company internal system built around the Meridian Commerce scenario: a B2B commerce business reconciling Razorpay test-mode settlements against accounting records. The central object is a FinancialSituation, not a transaction. Deterministic engines own every number; the agent gathers evidence and drafts proposals only. A case follows one explicit lifecycle: detect, reconcile, investigate, explain, propose, policy and approval, controlled execution, independent verification, close. Authoritative systems own facts; FinSight owns reasoning state. The scenario is a defined demonstration environment, not a customer deployment.",
+    figures: [
+      {
+        src: '/work/finsight/resolution-loop.webp',
+        width: 1600,
+        height: 379,
+        alt: 'Resolution loop: detect and reconcile, investigate and propose, policy and approval, execute and verify, close; unverified results return to investigation',
+        caption:
+          'The controlled resolution loop: the agent investigates and proposes, policy and a human authorize, execution is idempotent, and the situation closes only after verification.',
+      },
+    ],
     before: [
       "Settlement discrepancies were found by lining up provider, accounting, and expected records by hand.",
       "Evidence for an explanation lived in several systems, so each case started over.",
@@ -183,6 +193,22 @@ export const caseStudies = {
   "tagline": "Event-driven operational intelligence for digital agencies and software studios: durable ingestion, deterministic KPIs and rule findings, a bounded read-only business analyst, and feedback/evaluation export.",
   "problem": "Agencies need operational visibility from fragmented events without every metric being model-guessed.",
   "overview": "DomainKit ingests operational events into a durable inbox, processes them asynchronously, computes deterministic KPIs and rule findings, and runs a bounded read-only business analyst with DB-verified evidence. Human feedback and evaluation exports close the loop.",
+  "screens": [
+    {
+      "src": "/work/agencyops/business-overview.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "AgencyOps business overview dashboard with KPI cards, a monthly revenue-versus-expenses chart, and pipeline health metrics",
+      "caption": "Business overview: deterministic KPIs, budget consumption, and receivables aging on the synthetic demo agency."
+    },
+    {
+      "src": "/work/agencyops/business-analyst.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "AgencyOps weekly business analyst report separating verified facts, calculated metrics, and interpretations, with inline feedback",
+      "caption": "Bounded business-analyst output: verified facts, calculated metrics, interpretations, and inline feedback."
+    }
+  ],
   "before": [
     "Operational events arrive as separate webhook and system records with no durable, deduplicated intake.",
     "Metrics were computed ad hoc or guessed from surface data.",
@@ -251,6 +277,31 @@ export const caseStudies = {
   "tagline": "Multi-client document workflow orchestration for accounting firms: intake, OCR and parsing, evidence-backed extraction, deterministic validation, duplicate and exception handling, mandatory human approval, and an append-only audit trail.",
   "problem": "Accounting firms need document workflows with evidence, human approval, and an append-only audit trail.",
   "overview": "LedgerOps is a multi-client document workflow orchestration system. It ingests documents, parses and OCRs them, extracts structured fields with provenance, validates deterministically, detects duplicates and exceptions, and routes every financial decision to a mandatory human approval with immutable audit records.",
+  "figures": [
+    {
+      "src": "/work/ledgerops/workflow.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "LedgerOps purchase-invoice workflow diagram: intake, extraction, deterministic validation, human review, approval, export",
+      "caption": "The purchase-invoice workflow: intake, extraction, deterministic validation, human review, approval, and export. Validation exceptions route back to review."
+    }
+  ],
+  "screens": [
+    {
+      "src": "/work/ledgerops/upload-inbox.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Upload inbox dialog with a newly received document row",
+      "caption": "Upload inbox: a document uploaded through the inbox dialog appears as RECEIVED."
+    },
+    {
+      "src": "/work/ledgerops/review-fields.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Review workspace showing extracted invoice fields, confidence, evidence pages, and validation results",
+      "caption": "Review workspace: extracted fields, confidence, evidence pages, and validation results."
+    }
+  ],
   "before": [
     "Documents arrived as loose files with no client-scoped workflow.",
     "Extraction had no evidence for each field.",
@@ -323,6 +374,15 @@ export const caseStudies = {
   "tagline": "Ingests security events from AWS CloudTrail, pgAudit, GitHub, and identity or approval sources; preserves immutable evidence; runs deterministic detection and policy evaluation; selectively invokes bounded agentic investigation; and produces an auditable evidence bundle for a human reviewer.",
   "problem": "Security audit investigations need durable, evidence-first processing where the LLM proposes and policy code authorizes.",
   "overview": "ITSM ingests security events from multiple sources into a PostgreSQL inbox/outbox, processes them through NATS JetStream, performs deterministic detection and policy evaluation, and runs bounded agentic investigation with read-only tools. A reviewer then records append-only decisions on an evidence bundle.",
+  "screens": [
+    {
+      "src": "/work/itsm/findings-list.webp",
+      "width": 1280,
+      "height": 978,
+      "alt": "Findings list captured during the h6 staging evidence run",
+      "caption": "Findings list from the h6 staging evidence run (simulator-issued identity and Mockoon stand-ins)."
+    }
+  ],
   "before": [
     "Events were processed in flight with no durable canonical record.",
     "Detection results had no evidence trail.",
@@ -392,6 +452,29 @@ export const caseStudies = {
   "tagline": "B2B internal procurement platform: AI agents handle purchase requests, manager approvals, budget tracking, and procurement support via natural language and Generative UI components.",
   "problem": "Procurement needs natural-language interaction with structured GenUI across purchase requests, approvals, and budgets.",
   "overview": "ProcureAI is a B2B internal procurement platform. A LangGraph supervisor routes natural-language requests to specialized agents, while GenUI and MCP tools expose structured actions. Purchase requests, manager approvals, and budget tracking are explicit; idempotency and audit trail are built in.",
+  "screens": [
+    {
+      "src": "/work/procureai/evidence.webp",
+      "width": 1280,
+      "height": 721,
+      "alt": "Tenant-scoped evidence view showing an answer with its retrieved source",
+      "caption": "Repository demo (support-case scenario): tenant-scoped evidence with the retrieved source shown."
+    },
+    {
+      "src": "/work/procureai/approval-paused.webp",
+      "width": 1280,
+      "height": 721,
+      "alt": "Approval card pausing execution until a human decides",
+      "caption": "Human-in-the-loop approval: execution pauses until a person approves."
+    },
+    {
+      "src": "/work/procureai/audit-executed.webp",
+      "width": 1280,
+      "height": 721,
+      "alt": "Audit trail showing exactly one executed event after approval",
+      "caption": "Auditable single execution: exactly one EXECUTED event; resuming twice cannot re-dispatch."
+    }
+  ],
   "before": [
     "Procurement work happened through multiple screens with no conversational entry point.",
     "Approvals and budget checks were separate from the request conversation.",

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
@@ -14,6 +16,16 @@ export default function About() {
 
       <div className="about-grid">
         <div className="about-copy">
+          <div className="about-intro">
+            <Image
+              className="about-photo"
+              src="/me.webp"
+              alt="Portrait of Aparna Pradhan"
+              width={716}
+              height={867}
+              sizes="(max-width: 600px) 60vw, 160px"
+            />
+            <div className="about-intro-copy">
           <p>
             The problems are usually workflow problems: documents that have to become records, tools
             that do not talk to each other, exceptions that collect in a spreadsheet nobody owns. The
@@ -26,6 +38,8 @@ export default function About() {
             deterministic core and the model-facing layer, then the tests, CI gates, and handover.
             Nothing is called finished until it is reproducible.
           </p>
+            </div>
+          </div>
 
           <div className="about-education">
             <h3>Education</h3>
