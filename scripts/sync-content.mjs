@@ -7,17 +7,16 @@
 //
 // Failure policy: any fetch/validation failure for a project keeps that
 // project's last-good file untouched and logs a warning; the build
-// continues. Set STRICT_SYNC=1 to exit non-zero instead (manual runs).
-// Env override for testing: GITHUB_RAW_BASE (default https://raw.githubusercontent.com).
-// No credentials are used or required. Nothing is published automatically.
+// continues.
+// No environment variables, credentials, or configuration are used or
+// required. Nothing is published automatically.
 
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const RAW_BASE = process.env.GITHUB_RAW_BASE || 'https://raw.githubusercontent.com';
-const STRICT = process.env.STRICT_SYNC === '1';
+const RAW_BASE = 'https://raw.githubusercontent.com';
 const FETCH_TIMEOUT_MS = 15000;
 const MIN_BODY_CHARS = 200;
 
@@ -172,7 +171,6 @@ async function main() {
     }
   }
   console.log(`[sync-content] done: ${wrote} project(s) refreshed, ${failures.length} failure(s), ${warnings.length} warning(s)`);
-  if (STRICT && failures.length > 0) process.exit(1);
 }
 
 await main();

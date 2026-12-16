@@ -10,7 +10,6 @@
     "start": "next start",
     "lint": "next lint",
     "sync-content": "node scripts/sync-content.mjs",
-    "sync-content:strict": "STRICT_SYNC=1 node scripts/sync-content.mjs",
     "test": "node --test",
     "test:e2e": "playwright test"
   },
