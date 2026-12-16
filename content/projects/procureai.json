@@ -1,0 +1,73 @@
+{
+  "project": "ProcureAI — B2B Internal Procurement Platform",
+  "repo": "https://github.com/Aparnap2/SupportPilot",
+  "tagline": "B2B internal procurement platform: AI agents handle purchase requests, manager approvals, budget tracking, and procurement support via natural language and Generative UI components.",
+  "sourceRef": "main",
+  "syncedAt": "2026-12-16",
+  "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
+  "decisions": [
+    {
+      "id": "file-0",
+      "title": "ProcureAI - B2B Internal Procurement Platform",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://github.com/Aparnap2/SupportPilot/blob/main/README.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ProcureAI - B2B Internal Procurement Platform.",
+      "limits": "Internal B2B platform; not a multi-tenant product."
+    },
+    {
+      "id": "file-1",
+      "title": "Architecture Decision Records (ADR)",
+      "sourcePath": "docs/adr/adr-001-architecture-decisions.md",
+      "sourceUrl": "https://github.com/Aparnap2/SupportPilot/blob/main/docs/adr/adr-001-architecture-decisions.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: Architecture Decision Records (ADR).",
+      "limits": "Accepted ADRs."
+    },
+    {
+      "id": "file-2",
+      "title": "ADR 002: Generative UI via LangGraph Native Pattern",
+      "sourcePath": "docs/adr/002-genui-pattern.md",
+      "sourceUrl": "https://github.com/Aparnap2/SupportPilot/blob/main/docs/adr/002-genui-pattern.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR 002 Generative UI via LangGraph Native Pattern.",
+      "limits": "Accepted ADR."
+    },
+    {
+      "id": "file-3",
+      "title": "ADR 003: Hybrid Semantic + Keyword Search",
+      "sourcePath": "docs/adr/003-pgvector-hybrid.md",
+      "sourceUrl": "https://github.com/Aparnap2/SupportPilot/blob/main/docs/adr/003-pgvector-hybrid.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR 003 Hybrid Semantic + Keyword Search.",
+      "limits": "Accepted ADR."
+    },
+    {
+      "id": "file-4",
+      "title": "ADR 004: Provider-Agnostic LLM via OpenAI Compatibility",
+      "sourcePath": "docs/adr/004-provider-agnostic-llm.md",
+      "sourceUrl": "https://github.com/Aparnap2/SupportPilot/blob/main/docs/adr/004-provider-agnostic-llm.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR 004 Provider-Agnostic LLM via OpenAI Compatibility.",
+      "limits": "Accepted ADR."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "agent-core-running",
+      "type": "doc",
+      "url": "https://github.com/Aparnap2/SupportPilot/blob/main/apps/agent-core/AGENT_CORE_RUNNING.md",
+      "maturity": "Tested",
+      "limits": "Status document in repository; not a claim of deployment."
+    }
+  ],
+  "limitations": [
+    "Internal B2B platform; not a multi-tenant product.",
+    "No public pricing, customer, or deployment claims."
+  ]
+}

@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/Finsight",
   "tagline": "Financial reconciliation and exception resolution with deterministic controls; the agent investigates and proposes, humans approve auditable actions.",
   "sourceRef": "main",
-  "syncedAt": "2026-10-13",
+  "syncedAt": "2026-12-16",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

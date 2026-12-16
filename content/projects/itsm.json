@@ -1,0 +1,74 @@
+{
+  "project": "Event-Driven, Evidence-First Agentic Security Audit System",
+  "repo": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform",
+  "tagline": "Ingests security events from AWS CloudTrail, pgAudit, GitHub, and identity or approval sources; preserves immutable evidence; runs deterministic detection and policy evaluation; selectively invokes bounded agentic investigation; and produces an auditable evidence bundle for a human reviewer.",
+  "sourceRef": "main",
+  "syncedAt": "2026-12-16",
+  "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
+  "decisions": [
+    {
+      "id": "file-0",
+      "title": "Event-Driven, Evidence-First Agentic Security Audit System",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/README.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: Event-Driven, Evidence-First Agentic Security Audit System.",
+      "limits": "Repo docs only; not production ready."
+    },
+    {
+      "id": "file-1",
+      "title": "ADR-0002: Inbox/Outbox durable publishing over a message broker",
+      "sourcePath": "docs/adr/0002-inbox-outbox-durable-publishing.md",
+      "sourceUrl": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/adr/0002-inbox-outbox-durable-publishing.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR-0002 Inbox/Outbox durable publishing over a message broker.",
+      "limits": "Accepted ADR."
+    },
+    {
+      "id": "file-2",
+      "title": "ADR-0005: Deny-by-default deterministic policy engine",
+      "sourcePath": "docs/adr/0005-deny-by-default-policy.md",
+      "sourceUrl": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/adr/0005-deny-by-default-policy.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR-0005 Deny-by-default deterministic policy engine.",
+      "limits": "Accepted ADR."
+    },
+    {
+      "id": "file-3",
+      "title": "ADR-0009: Event sourcing and evidence preservation",
+      "sourcePath": "docs/adr/0009-event-sourcing-evidence-preservation.md",
+      "sourceUrl": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/adr/0009-event-sourcing-evidence-preservation.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR-0009 Event sourcing and evidence preservation.",
+      "limits": "Accepted ADR."
+    },
+    {
+      "id": "file-4",
+      "title": "ADR-0010: Selective agentic reasoning",
+      "sourcePath": "docs/adr/0010-selective-agentic-reasoning.md",
+      "sourceUrl": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/adr/0010-selective-agentic-reasoning.md",
+      "status": "current source on main",
+      "maturity": "Implemented",
+      "summary": "Curated summary: ADR-0010 Selective agentic reasoning.",
+      "limits": "Accepted ADR."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "release-qualification",
+      "type": "doc",
+      "url": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform/blob/main/docs/release-qualification.md",
+      "maturity": "Tested",
+      "limits": "Qualification document in repository; not a claim of production readiness."
+    }
+  ],
+  "limitations": [
+    "Working vertical slice, not production ready.",
+    "No exactly-once delivery claim.",
+    "No certification or independent human verification claim."
+  ]
+}

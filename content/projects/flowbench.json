@@ -1,0 +1,43 @@
+{
+  "project": "FlowBench",
+  "repo": "https://github.com/Aparnap2/flowbench",
+  "tagline": "Open-source benchmark that compares visual workflow automation (n8n) against custom-coded automation (Python) on the same business workflow, measuring cost per independently verified business outcome.",
+  "sourceRef": "main",
+  "syncedAt": "2026-12-16",
+  "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
+  "decisions": [
+    {
+      "id": "file-0",
+      "title": "FlowBench",
+      "sourcePath": "README.md",
+      "sourceUrl": "https://github.com/Aparnap2/flowbench/blob/main/README.md",
+      "status": "current source on main",
+      "maturity": "In progress",
+      "summary": "Curated summary: FlowBench README (pre-alpha scaffolding; no benchmark results yet).",
+      "limits": "Pre-alpha; no benchmark claims."
+    },
+    {
+      "id": "file-1",
+      "title": "IMPLEMENTATION_PLAN.md — FlowBench MVP",
+      "sourcePath": "IMPLEMENTATION_PLAN.md",
+      "sourceUrl": "https://github.com/Aparnap2/flowbench/blob/main/IMPLEMENTATION_PLAN.md",
+      "status": "current source on main",
+      "maturity": "In progress",
+      "summary": "Curated summary: FlowBench MVP implementation plan (pre-alpha scaffolding).",
+      "limits": "Pre-alpha; no benchmark claims."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "readme",
+      "type": "doc",
+      "url": "https://github.com/Aparnap2/flowbench/blob/main/README.md",
+      "maturity": "In progress",
+      "limits": "Pre-alpha; no benchmark results yet."
+    }
+  ],
+  "limitations": [
+    "Pre-alpha; no benchmark results.",
+    "Does not claim n8n is cheaper or more reliable."
+  ]
+}
