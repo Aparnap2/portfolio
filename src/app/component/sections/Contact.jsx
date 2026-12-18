@@ -21,10 +21,10 @@ const INITIAL_FORM = {
 };
 
 const BUDGET_OPTIONS = [
-  'Under $10k',
-  '$10k – $25k',
-  '$25k – $50k',
-  '$50k+',
+  '$1,000 – $2,000',
+  '$2,000 – $3,000',
+  '$3,000 – $4,000',
+  '$4,000 – $5,000',
 ];
 
 const TIMELINE_OPTIONS = [
