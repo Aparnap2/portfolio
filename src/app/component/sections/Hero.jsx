@@ -82,6 +82,13 @@ export default function Hero() {
       </div>
 
       <div className="hero-visual" role="group" aria-label="Workflow transformation: messy inputs become audited output">
+        <div className="hero-visual-bar">
+          <span className="hero-visual-title">
+            <span className="status-dot" aria-hidden="true" />
+            Bounded AI Pipeline
+          </span>
+          <span className="hero-visual-tag">5-stage control flow</span>
+        </div>
         <div className="hero-flow">
           {FLOW.map((item, index) => (
             <Fragment key={item.id}>

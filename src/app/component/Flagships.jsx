@@ -249,126 +249,117 @@ function CaseStudy({ record, compact = false }) {
         </div>
       ) : null}
 
-      <div
-        role="tablist"
-        aria-label={`${record.project} views`}
-        onKeyDown={handleTabKeyDown}
-        className="flagship-tablist"
-      >
-        {tabs.map((entry) => (
-          <button
-            key={entry.key}
-            type="button"
-            role="tab"
-            id={`${project}-tab-${entry.key}`}
-            aria-selected={tab === entry.key}
-            aria-controls={panelId}
-            tabIndex={tab === entry.key ? 0 : -1}
-            ref={(node) => {
-              tabRefs.current[entry.key] = node;
-            }}
-            onClick={() => setTab(entry.key)}
-            className={`btn btn-sm pill-btn flagship-tab${tab === entry.key ? ' is-active' : ''}`}
-          >
-            {entry.label}
-          </button>
-        ))}
-      </div>
+      {tech.length > 0 ? (
+        <ul className="work-card-tech" aria-label={`${record.project} technologies`}>
+          {tech.slice(0, 5).map((item) => (
+            <li className="tech-chip" key={item}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
-      <div role="tabpanel" id={panelId} aria-labelledby={`${project}-tab-${tab}`} tabIndex={0}>
-        {tab === 'walkthrough' ? (
-          <Walkthrough />
-        ) : (
-          <>
-            {project in EXPLORERS ? (
-              <Explorer project={project} title={record.project} />
-            ) : null}
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '1.25rem 0' }}>
-              <span style={badgeStyle}>
-                {record.featured ? 'Featured project' : 'Secondary archive'}
-              </span>
+      {(project in EXPLORERS || project in WALKTHROUGHS) ? (
+        <details className="tech-details">
+          <summary>Interactive architecture &amp; walkthrough</summary>
+          <div className="tech-body">
+            <div
+              role="tablist"
+              aria-label={`${record.project} views`}
+              onKeyDown={handleTabKeyDown}
+              className="flagship-tablist"
+            >
+              {tabs.map((entry) => (
+                <button
+                  key={entry.key}
+                  type="button"
+                  role="tab"
+                  id={`${project}-tab-${entry.key}`}
+                  aria-selected={tab === entry.key}
+                  aria-controls={panelId}
+                  tabIndex={tab === entry.key ? 0 : -1}
+                  ref={(node) => {
+                    tabRefs.current[entry.key] = node;
+                  }}
+                  onClick={() => setTab(entry.key)}
+                  className={`btn btn-sm pill-btn flagship-tab${tab === entry.key ? ' is-active' : ''}`}
+                >
+                  {entry.label}
+                </button>
+              ))}
             </div>
 
-            {tech.length > 0 ? (
-              <ul className="work-card-tech" aria-label={`${record.project} technologies`}>
-                {tech.map((item) => (
-                  <li className="tech-chip" key={item}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <div role="tabpanel" id={panelId} aria-labelledby={`${project}-tab-${tab}`} tabIndex={0}>
+              {tab === 'walkthrough' ? (
+                <Walkthrough />
+              ) : (
+                project in EXPLORERS ? <Explorer project={project} title={record.project} /> : null
+              )}
+            </div>
+          </div>
+        </details>
+      ) : null}
 
-            <details className="tech-details">
-              <summary>What I built &amp; decided</summary>
-              <div className="tech-body">
-                <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.65, margin: '0 0 0.75rem' }}>{record.tagline}</p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {record.contributions.map((contribution) => (
-                    <li key={contribution} style={{ display: 'flex', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                      <span aria-hidden="true" style={{ color: ACCENT }}>▸</span>
-                      <span>{contribution}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-                  {record.decisions.map((decision) => (
-                    <li key={decision.id}>
-                      <a href={decision.sourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-                        {decision.title}
-                        <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                      </a>
-                      <p style={{ margin: '0.3rem 0 0', fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                        {decision.summary}
-                      </p>
-                      {decision.limits ? (
-                        <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--color-text-tertiary)', lineHeight: 1.6 }}>
-                          <strong style={{ color: LABEL }}>Limits: </strong>
-                          {decision.limits}
-                        </p>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </details>
-
-            <details className="tech-details">
-              <summary>Evidence &amp; limits</summary>
-              <div className="tech-body">
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {record.evidence.map((evidence) => (
-                    <li key={evidence.id}>
-                      <a href={evidence.url} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-                        {evidence.type === 'ci' ? 'CI workflow' : 'Evaluation gate'} — {evidence.maturity === 'Tested' ? 'deterministic gates' : evidence.verdict}
-                        <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <ul style={{ padding: '0 0 0 1.1rem', margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                  {record.limitations.map((limitation) => (
-                    <li key={limitation}>{limitation}</li>
-                  ))}
-                </ul>
-                <p style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)', margin: 0, fontFamily: 'var(--font-mono)' }}>
-                  source {record.sourceRef} · synced {record.syncedAt}
+      <details className="tech-details">
+        <summary>Decisions, evidence &amp; limits</summary>
+        <div className="tech-body">
+          <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.65, margin: '0 0 0.75rem' }}>{record.tagline}</p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {record.contributions.map((contribution) => (
+              <li key={contribution} style={{ display: 'flex', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                <span aria-hidden="true" style={{ color: ACCENT }}>▸</span>
+                <span>{contribution}</span>
+              </li>
+            ))}
+          </ul>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+            {record.decisions.map((decision) => (
+              <li key={decision.id}>
+                <a href={decision.sourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                  {decision.title}
+                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                </a>
+                <p style={{ margin: '0.3rem 0 0', fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                  {decision.summary}
                 </p>
-              </div>
-            </details>
+                {decision.limits ? (
+                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--color-text-tertiary)', lineHeight: 1.6 }}>
+                    <strong style={{ color: LABEL }}>Limits: </strong>
+                    {decision.limits}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {record.evidence.map((evidence) => (
+              <li key={evidence.id}>
+                <a href={evidence.url} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                  {evidence.type === 'ci' ? 'CI workflow' : 'Evaluation gate'} — {evidence.maturity === 'Tested' ? 'deterministic gates' : evidence.verdict}
+                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul style={{ padding: '0 0 0 1.1rem', margin: '0 0 1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+            {record.limitations.map((limitation) => (
+              <li key={limitation}>{limitation}</li>
+            ))}
+          </ul>
+          <p style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)', margin: 0, fontFamily: 'var(--font-mono)' }}>
+            source {record.sourceRef} · synced {record.syncedAt}
+          </p>
+        </div>
+      </details>
 
-            <div className="work-card-actions">
-              <Link href={`/work/${project}`} className="btn btn-secondary">
-                Read the full case study →
-              </Link>
-              <a href={record.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                <Github size={16} strokeWidth={2} aria-hidden="true" />
-                Repository
-              </a>
-            </div>
-          </>
-        )}
+      <div className="work-card-actions">
+        <Link href={`/work/${project}`} className="btn btn-secondary btn-sm">
+          Read the full case study →
+        </Link>
+        <a href={record.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+          <Github size={16} strokeWidth={2} aria-hidden="true" />
+          Repository
+        </a>
       </div>
     </article>
   );

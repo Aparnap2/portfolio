@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import Flagships from '../Flagships';
 
 export default function Work() {
@@ -9,13 +11,28 @@ export default function Work() {
           Five featured projects, one discipline
         </h2>
         <p className="section-lede">
-          Each featured project is documented through public project documentation and engineering
-          evidence: what was built, what the tests actually cover, and what remains unproven. Open a
-          card to walk its stages, or read the full case study.
+          Documented through public repositories, ADRs, and CI gates — what was built, what tests
+          cover, and what remains unproven.
         </p>
       </div>
 
       <Flagships />
+
+      <div className="conversion-strip">
+        <p>
+          <strong>Have a similar document or workflow bottleneck?</strong> See how engagements are
+          scoped and delivered.
+        </p>
+        <div className="conversion-strip-actions">
+          <Link href="/process" className="btn btn-secondary btn-sm">
+            Delivery process
+          </Link>
+          <a href="#contact" className="btn btn-primary btn-sm">
+            Discuss your AI project
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
 
       <p className="work-note">
         How to read this: <strong>Implemented</strong> and <strong>Tested</strong> describe what the

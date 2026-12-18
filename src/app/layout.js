@@ -100,6 +100,9 @@ export default function RootLayout({ children }) {
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
+        <a className="mobile-floating-cta btn btn-primary btn-sm" href="/#contact">
+          Discuss your AI project →
+        </a>
         <Footer />
       </body>
     </html>

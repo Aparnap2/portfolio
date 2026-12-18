@@ -547,9 +547,34 @@ a:hover {
 
 .hero-visual {
   border: 1px solid var(--color-border-default);
+  border-top: 1px solid var(--color-border-emphasis);
   border-radius: var(--radius-xl);
   background: linear-gradient(180deg, var(--color-bg-card), var(--color-bg-primary));
-  padding: clamp(1rem, 3vw, 1.75rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.hero-visual-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hero-visual-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-primary);
+}
+
+.hero-visual-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-tertiary);
 }
 
 .hero-flow {
@@ -1751,6 +1776,38 @@ a:hover {
   color: var(--color-text-secondary);
 }
 
+.conversion-strip {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), var(--color-bg-card) 60%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.conversion-strip p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.conversion-strip strong {
+  color: var(--color-text-primary);
+}
+
+.conversion-strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mobile-floating-cta {
+  display: none;
+}
+
 /* ============================================
    FOOTER
    ============================================ */
@@ -2265,6 +2322,16 @@ body {
     display: block;
     padding: 1rem clamp(1rem, 4vw, 2rem) 2rem;
     border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .mobile-floating-cta {
+    display: inline-flex;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 850;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
   }
 }
 
