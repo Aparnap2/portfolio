@@ -21,7 +21,7 @@ const INITIAL_FORM = {
 };
 
 const BUDGET_OPTIONS = [
-  'Under $10k (Workflow assessment / prototype)',
+  'Under $10k',
   '$10k – $25k',
   '$25k – $50k',
   '$50k+',
@@ -45,10 +45,10 @@ export default function Contact() {
     if (copied) setCopied(false);
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.problem.trim()) {
-      setError('Please provide your name, work email, and the business problem you want to solve.');
+    if (!form.email.trim() || !form.problem.trim()) {
+      setError('Add your work email and a short note on the workflow problem.');
       return;
     }
 
@@ -59,7 +59,7 @@ export default function Contact() {
 
     const lines = [
       heading,
-      `Name: ${form.name.trim()}`,
+      form.name.trim() ? `Name: ${form.name.trim()}` : null,
       `Work Email: ${form.email.trim()}`,
       form.company.trim() ? `Company: ${form.company.trim()}` : null,
       form.website.trim() ? `Website: ${form.website.trim()}` : null,
@@ -71,8 +71,18 @@ export default function Contact() {
       form.timeline ? `Timeline: ${form.timeline}` : null,
     ].filter(Boolean);
 
-    setBrief(lines.join('\n'));
+    const nextBrief = lines.join('\n');
+    setBrief(nextBrief);
     setError('');
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(nextBrief);
+        setCopied(true);
+      } catch {
+        setCopied(false);
+      }
+    }
   }
 
   async function handleCopy() {
@@ -89,9 +99,8 @@ export default function Contact() {
           Discuss your AI project
         </h2>
         <p className="contact-copy">
-          Tell me how the workflow operates today, which systems are involved, and what outcome
-          matters. I&apos;ll assess whether a bounded AI system makes engineering and commercial
-          sense.
+          Share your work email and the manual bottleneck. Takes 30 seconds — no long intake calls
+          required.
         </p>
 
         <div className="inquiry-mode" role="group" aria-label="Inquiry type">
@@ -114,105 +123,123 @@ export default function Contact() {
         <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
           <div className="inquiry-grid">
             <label className="inquiry-field">
-              <span>Name *</span>
-              <input
-                type="text"
-                required
-                placeholder="Jane Doe"
-                value={form.name}
-                onChange={(e) => updateField('name', e.target.value)}
-              />
-            </label>
-            <label className="inquiry-field">
               <span>Work email *</span>
               <input
                 type="email"
                 required
-                placeholder="jane@company.com"
+                placeholder="you@company.com"
                 value={form.email}
                 onChange={(e) => updateField('email', e.target.value)}
               />
             </label>
             <label className="inquiry-field">
-              <span>Company</span>
+              <span>Name</span>
               <input
                 type="text"
-                placeholder="Acme Operations"
-                value={form.company}
-                onChange={(e) => updateField('company', e.target.value)}
+                placeholder="Jane Doe"
+                value={form.name}
+                onChange={(e) => updateField('name', e.target.value)}
               />
-            </label>
-            <label className="inquiry-field">
-              <span>Website</span>
-              <input
-                type="url"
-                placeholder="https://company.com"
-                value={form.website}
-                onChange={(e) => updateField('website', e.target.value)}
-              />
-            </label>
-            <label className="inquiry-field">
-              <span>Role</span>
-              <input
-                type="text"
-                placeholder="COO, Head of Operations, CTO"
-                value={form.role}
-                onChange={(e) => updateField('role', e.target.value)}
-              />
-            </label>
-            <label className="inquiry-field">
-              <span>Existing systems</span>
-              <input
-                type="text"
-                placeholder="e.g. HubSpot, NetSuite, Postgres, Slack"
-                value={form.systems}
-                onChange={(e) => updateField('systems', e.target.value)}
-              />
-            </label>
-            <label className="inquiry-field">
-              <span>Budget range</span>
-              <select value={form.budget} onChange={(e) => updateField('budget', e.target.value)}>
-                <option value="">Select range</option>
-                {BUDGET_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="inquiry-field">
-              <span>Timeline</span>
-              <select value={form.timeline} onChange={(e) => updateField('timeline', e.target.value)}>
-                <option value="">Select timeline</option>
-                {TIMELINE_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
             </label>
           </div>
 
           <label className="inquiry-field">
-            <span>Business problem *</span>
+            <span>What workflow are you trying to automate? *</span>
             <textarea
               rows={3}
               required
-              placeholder="Describe the manual workflow, document bottleneck, or integration gap."
+              placeholder="e.g. Incoming vendor PDFs reconciled against ERP records with human approval."
               value={form.problem}
               onChange={(e) => updateField('problem', e.target.value)}
             />
           </label>
 
-          <label className="inquiry-field">
-            <span>Expected outcome</span>
-            <input
-              type="text"
-              placeholder="e.g. Automated reconciliation with human sign-off on exceptions"
-              value={form.outcome}
-              onChange={(e) => updateField('outcome', e.target.value)}
-            />
-          </label>
+          <div className="inquiry-field">
+            <span>Budget range (optional)</span>
+            <div className="budget-bar" role="group" aria-label="Budget range">
+              {BUDGET_OPTIONS.map((opt) => {
+                const isSelected = form.budget === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    aria-pressed={isSelected}
+                    className={`budget-option${isSelected ? ' is-active' : ''}`}
+                    onClick={() => updateField('budget', isSelected ? '' : opt)}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <details className="tech-details">
+            <summary>Add company, existing systems &amp; timeline (optional)</summary>
+            <div className="tech-body">
+              <div className="inquiry-grid">
+                <label className="inquiry-field">
+                  <span>Company</span>
+                  <input
+                    type="text"
+                    placeholder="Acme Operations"
+                    value={form.company}
+                    onChange={(e) => updateField('company', e.target.value)}
+                  />
+                </label>
+                <label className="inquiry-field">
+                  <span>Website</span>
+                  <input
+                    type="url"
+                    placeholder="https://company.com"
+                    value={form.website}
+                    onChange={(e) => updateField('website', e.target.value)}
+                  />
+                </label>
+                <label className="inquiry-field">
+                  <span>Role</span>
+                  <input
+                    type="text"
+                    placeholder="COO, Head of Operations, CTO"
+                    value={form.role}
+                    onChange={(e) => updateField('role', e.target.value)}
+                  />
+                </label>
+                <label className="inquiry-field">
+                  <span>Existing systems</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. HubSpot, NetSuite, Postgres, Slack"
+                    value={form.systems}
+                    onChange={(e) => updateField('systems', e.target.value)}
+                  />
+                </label>
+                <label className="inquiry-field">
+                  <span>Timeline</span>
+                  <select
+                    value={form.timeline}
+                    onChange={(e) => updateField('timeline', e.target.value)}
+                  >
+                    <option value="">Select timeline</option>
+                    {TIMELINE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="inquiry-field">
+                  <span>Expected outcome</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. Faster processing with audit trail"
+                    value={form.outcome}
+                    onChange={(e) => updateField('outcome', e.target.value)}
+                  />
+                </label>
+              </div>
+            </div>
+          </details>
 
           {error ? (
             <p className="inquiry-error" role="alert">
@@ -223,8 +250,8 @@ export default function Contact() {
           <div className="contact-actions">
             <button type="submit" className="btn btn-primary btn-lg">
               {form.mode === 'assessment'
-                ? 'Generate Workflow Assessment Brief'
-                : 'Generate Project Brief'}
+                ? 'Prepare & Copy Assessment Brief'
+                : 'Prepare & Copy Project Brief'}
             </button>
             <a
               className="btn btn-secondary btn-lg"
@@ -233,7 +260,7 @@ export default function Contact() {
               rel="noopener noreferrer"
             >
               <Linkedin size={18} strokeWidth={2} aria-hidden="true" />
-              Message on LinkedIn
+              Message Directly on LinkedIn
             </a>
           </div>
         </form>
@@ -241,11 +268,26 @@ export default function Contact() {
         {brief ? (
           <div className="inquiry-brief" aria-live="polite">
             <div className="inquiry-brief-head">
-              <strong>Ready to send — copy this brief into LinkedIn</strong>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopy}>
-                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                {copied ? 'Copied' : 'Copy brief'}
-              </button>
+              <strong>
+                {copied
+                  ? 'Copied to clipboard — paste directly into LinkedIn'
+                  : 'Ready to send — copy into LinkedIn'}
+              </strong>
+              <div className="inquiry-brief-actions">
+                <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopy}>
+                  {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy brief'}
+                </button>
+                <a
+                  className="btn btn-primary btn-sm"
+                  href={SOCIAL_URLS.LinkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin size={14} aria-hidden="true" />
+                  Open LinkedIn
+                </a>
+              </div>
             </div>
             <pre>{brief}</pre>
           </div>

@@ -412,10 +412,14 @@ a:hover {
   transition: color var(--transition-fast);
 }
 
-.site-nav-link:hover,
+.site-nav-link:hover {
+  color: var(--color-text-primary);
+}
+
 .site-nav-link[aria-current='page'],
 .site-nav-link[aria-current='location'] {
-  color: var(--color-text-primary);
+  color: var(--color-accent-tertiary);
+  font-weight: 500;
 }
 
 .site-nav-cta {
@@ -1532,6 +1536,55 @@ a:hover {
   margin-top: 1.25rem;
 }
 
+.interactive-explorer {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.interactive-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.interactive-tab {
+  min-height: 44px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.interactive-tab:hover {
+  border-color: var(--color-border-emphasis);
+  color: var(--color-text-primary);
+}
+
+.interactive-tab.is-active {
+  border-color: var(--color-border-active);
+  color: var(--color-text-primary);
+  background: var(--color-accent-dim);
+}
+
+.principle-details {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+}
+
+.principle-details .tech-body p {
+  margin-bottom: 0.5rem;
+}
+
 .inquiry-mode {
   display: flex;
   flex-wrap: wrap;
@@ -1588,6 +1641,45 @@ a:hover {
   border-color: var(--color-border-active);
 }
 
+.budget-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+}
+
+.budget-option {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.budget-option:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-elevated);
+}
+
+.budget-option.is-active {
+  border-color: var(--color-border-active);
+  background: var(--color-accent-dim);
+  color: var(--color-text-primary);
+}
+
 .inquiry-error {
   margin: 0;
   font-size: 0.88rem;
@@ -1610,6 +1702,16 @@ a:hover {
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.inquiry-form .tech-details {
+  margin-bottom: 0;
+}
+
+.inquiry-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .inquiry-brief pre {
@@ -2060,9 +2162,48 @@ body {
     justify-content: center;
   }
 
-  .workflow-tab {
-    padding: 0.35rem 0.7rem;
+  .workflow-tab,
+  .interactive-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.35rem 0.8rem;
     font-size: 0.8rem;
+  }
+
+  .workflow-tabs,
+  .interactive-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .workflow-tabs::-webkit-scrollbar,
+  .interactive-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .interactive-explorer,
+  .workflow-explorer {
+    padding: 0.85rem;
+  }
+
+  .section-band {
+    padding: 1.5rem 0.85rem;
+  }
+
+  .budget-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inquiry-brief-actions {
+    width: 100%;
+  }
+
+  .inquiry-brief-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 

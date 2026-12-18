@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { ArrowUpRight, Bot, FileText, Network, Scale, Workflow } from 'lucide-react';
 import { capabilities } from '../../../data/capabilities.mjs';
 
@@ -18,6 +21,10 @@ const DETAIL_ROWS = [
 ];
 
 export default function Capabilities() {
+  const [activeSlug, setActiveSlug] = useState(capabilities[0].slug);
+  const capability = capabilities.find((item) => item.slug === activeSlug) ?? capabilities[0];
+  const Icon = ICONS[capability.slug] ?? Workflow;
+
   return (
     <section id="capabilities" className="section-shell" aria-labelledby="capabilities-heading">
       <div className="section-head">
@@ -26,29 +33,46 @@ export default function Capabilities() {
           Reusable workflow engineering, not industry lock-in
         </h2>
         <p className="section-lede">
-          The same shape recurs across industries: intake, extraction, deterministic validation,
-          business rules, human approval, and a final integration. The industries listed on each card
-          describe where the pattern applies — they are not a client list.
+          Select a workflow pattern to inspect where it applies, what gets automated, and where
+          humans stay in control.
         </p>
       </div>
 
-      <div className="capability-grid">
-        {capabilities.map((capability) => {
-          const Icon = ICONS[capability.slug] ?? Workflow;
-          return (
-            <article className="capability-card" key={capability.slug}>
-              <div className="capability-icon">
-                <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-              </div>
-              <h3 className="capability-title">{capability.title}</h3>
-              <p>{capability.summary}</p>
+      <div className="interactive-explorer">
+        <div className="interactive-tabs" role="tablist" aria-label="Capability patterns">
+          {capabilities.map((item) => {
+            const isActive = item.slug === capability.slug;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`interactive-tab${isActive ? ' is-active' : ''}`}
+                onClick={() => setActiveSlug(item.slug)}
+              >
+                {item.title}
+              </button>
+            );
+          })}
+        </div>
 
-              <ul className="capability-list">
-                {capability.industries.map((industry) => (
-                  <li key={industry}>{industry}</li>
-                ))}
-              </ul>
+        <article className="capability-card" role="tabpanel">
+          <div className="capability-icon">
+            <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+          </div>
+          <h3 className="capability-title">{capability.title}</h3>
+          <p>{capability.summary}</p>
 
+          <ul className="capability-list">
+            {capability.industries.map((industry) => (
+              <li key={industry}>{industry}</li>
+            ))}
+          </ul>
+
+          <details className="tech-details">
+            <summary>Workflow breakdown &amp; evidence</summary>
+            <div className="tech-body">
               <dl className="capability-detail">
                 {DETAIL_ROWS.map(([label, field]) => (
                   <div key={field}>
@@ -70,9 +94,9 @@ export default function Capabilities() {
                   ))}
                 </ul>
               ) : null}
-            </article>
-          );
-        })}
+            </div>
+          </details>
+        </article>
       </div>
     </section>
   );

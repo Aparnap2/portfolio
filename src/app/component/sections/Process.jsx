@@ -1,8 +1,17 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { deliverables, processStages } from '../../../data/blueprint.mjs';
 
 export default function Process({ showDeliverables = true, showPageLink = true }) {
+  const [activeStep, setActiveStep] = useState(processStages[0].step);
+  const activeStage = processStages.find((s) => s.step === activeStep) ?? processStages[0];
+
+  const [activePkgCode, setActivePkgCode] = useState(deliverables[0].code);
+  const activePkg = deliverables.find((d) => d.code === activePkgCode) ?? deliverables[0];
+
   return (
     <section id="process" className="section-shell section-band" aria-labelledby="process-heading">
       <div className="section-head">
@@ -11,46 +20,68 @@ export default function Process({ showDeliverables = true, showPageLink = true }
           From workflow discovery to production operations
         </h2>
         <p className="section-lede">
-          A structured five-stage engineering lifecycle with clear system boundaries, validation
-          gates, and a complete handover package — not a disposable prototype.
+          Click through the five delivery stages and inspect the standard handover package.
         </p>
       </div>
 
-      <ol className="process-grid">
-        {processStages.map((stage) => (
-          <li className="process-card" key={stage.step}>
-            <span className="section-overline">Stage {stage.step}</span>
-            <h3 className="blueprint-card-title">{stage.title}</h3>
-            <p>{stage.detail}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="interactive-explorer">
+        <div className="interactive-tabs" role="tablist" aria-label="Delivery stages">
+          {processStages.map((stage) => {
+            const isActive = stage.step === activeStage.step;
+            return (
+              <button
+                key={stage.step}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`interactive-tab${isActive ? ' is-active' : ''}`}
+                onClick={() => setActiveStep(stage.step)}
+              >
+                {stage.step}. {stage.title}
+              </button>
+            );
+          })}
+        </div>
+
+        <article className="process-card" role="tabpanel">
+          <span className="section-overline">Stage {activeStage.step}</span>
+          <h3 className="blueprint-card-title">{activeStage.title}</h3>
+          <p>{activeStage.detail}</p>
+        </article>
+      </div>
 
       {showDeliverables ? (
-        <div className="deliverables-block">
-          <div className="section-head">
-            <p className="section-kicker">AI Systems Delivery Package</p>
-            <h3 className="deliverables-heading">Standard project deliverables</h3>
-            <p className="section-lede">
-              Every engagement ships as a documented, testable, maintainable system with full source
-              code, evaluation suites, and operational runbooks.
-            </p>
+        <details className="tech-details deliverables-block">
+          <summary>Standard Project Deliverables — AI Systems Delivery Package (A–E)</summary>
+          <div className="tech-body">
+            <div className="interactive-tabs" role="tablist" aria-label="Deliverable packages">
+              {deliverables.map((pkg) => {
+                const isActive = pkg.code === activePkg.code;
+                return (
+                  <button
+                    key={pkg.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`interactive-tab${isActive ? ' is-active' : ''}`}
+                    onClick={() => setActivePkgCode(pkg.code)}
+                  >
+                    {pkg.code}. {pkg.title}
+                  </button>
+                );
+              })}
+            </div>
+            <article className="blueprint-card" role="tabpanel">
+              <span className="section-overline">Package {activePkg.code}</span>
+              <h4 className="blueprint-card-title">{activePkg.title}</h4>
+              <ul className="capability-list">
+                {activePkg.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
           </div>
-
-          <div className="deliverables-grid">
-            {deliverables.map((pkg) => (
-              <article className="blueprint-card" key={pkg.code}>
-                <span className="section-overline">Package {pkg.code}</span>
-                <h4 className="blueprint-card-title">{pkg.title}</h4>
-                <ul className="capability-list">
-                  {pkg.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
+        </details>
       ) : null}
 
       {showPageLink ? (

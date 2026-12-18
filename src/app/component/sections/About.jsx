@@ -41,15 +41,17 @@ export default function About() {
             </div>
           </div>
 
-          <div className="about-education">
-            <h3>Education</h3>
-            <p>Self-directed engineering, business analysis &amp; FP&amp;A design.</p>
-            <ul>
-              <li>Financial analysis and FP&amp;A modelling</li>
-              <li>Business process analysis and requirements design</li>
-              <li>Software engineering, systems design, and applied AI</li>
-            </ul>
-          </div>
+          <details className="tech-details about-education">
+            <summary>Background &amp; education</summary>
+            <div className="tech-body">
+              <p>Self-directed engineering, business analysis &amp; FP&amp;A design.</p>
+              <ul>
+                <li>Financial analysis and FP&amp;A modelling</li>
+                <li>Business process analysis and requirements design</li>
+                <li>Software engineering, systems design, and applied AI</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
         <dl className="about-facts">

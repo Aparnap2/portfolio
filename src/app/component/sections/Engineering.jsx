@@ -31,13 +31,18 @@ export default function Engineering() {
                 <p>
                   <strong>{principle.summary}</strong>
                 </p>
-                <p>{principle.detail}</p>
-                {principle.evidence ? (
-                  <a href={principle.evidence.url} target="_blank" rel="noopener noreferrer">
-                    {principle.evidence.label}
-                    <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                  </a>
-                ) : null}
+                <details className="tech-details principle-details">
+                  <summary>Implementation &amp; evidence</summary>
+                  <div className="tech-body">
+                    <p>{principle.detail}</p>
+                    {principle.evidence ? (
+                      <a href={principle.evidence.url} target="_blank" rel="noopener noreferrer">
+                        {principle.evidence.label}
+                        <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </details>
               </div>
             </article>
           );
