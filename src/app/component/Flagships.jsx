@@ -232,15 +232,10 @@ function CaseStudy({ record, compact = false }) {
       id={`flagship-${project}`}
       data-project={project}
       className="flagship-card"
-      style={{ padding: 'clamp(1.5rem, 4vw, 2.5rem)', scrollMarginTop: '5rem' }}
     >
       <div className="section-overline">{record.project}</div>
-      <h3 style={{ fontSize: 'clamp(1.3rem, 2.6vw, 1.6rem)', fontWeight: 700, margin: '0 0 0.5rem', letterSpacing: '-0.01em' }}>
-        {record.shortTitle}
-      </h3>
-      <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.65, margin: '0 0 1.25rem', maxWidth: '60ch' }}>
-        {record.problem}
-      </p>
+      <h3 className="work-card-title">{record.shortTitle}</h3>
+      <p className="work-card-problem">{record.problem}</p>
 
       {preview ? (
         <div className="work-preview-shot">
@@ -258,7 +253,7 @@ function CaseStudy({ record, compact = false }) {
         role="tablist"
         aria-label={`${record.project} views`}
         onKeyDown={handleTabKeyDown}
-        style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}
+        className="flagship-tablist"
       >
         {tabs.map((entry) => (
           <button
@@ -273,14 +268,7 @@ function CaseStudy({ record, compact = false }) {
               tabRefs.current[entry.key] = node;
             }}
             onClick={() => setTab(entry.key)}
-            className="btn btn-sm pill-btn"
-            style={{
-              background: tab === entry.key ? 'var(--color-accent-dim)' : 'var(--color-bg-elevated)',
-              border: `1px solid ${tab === entry.key ? 'var(--color-border-active)' : 'var(--color-border-subtle)'}`,
-              color: tab === entry.key ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
-              borderRadius: 'var(--radius-full)',
-              cursor: 'pointer',
-            }}
+            className={`btn btn-sm pill-btn flagship-tab${tab === entry.key ? ' is-active' : ''}`}
           >
             {entry.label}
           </button>

@@ -15,6 +15,24 @@ export default function sitemap() {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/solutions`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/process`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/work/finsight`,
       lastModified,
       changeFrequency: 'monthly',

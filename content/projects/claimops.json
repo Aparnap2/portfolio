@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/Claim_Ops",
   "tagline": "Health-insurance claims investigation with bounded AI reasoning and human oversight. The AI investigates; it never approves, denies, or pays.",
   "sourceRef": "main",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-18",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

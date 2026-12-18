@@ -11,32 +11,34 @@
 export const site = {
   name: 'Aparna Pradhan',
   shortName: 'Aparna',
-  role: 'AI workflow systems engineer',
-  studio: 'Independent AI engineering studio',
+  role: 'AI Systems Engineering & Automation Partner',
+  studio: 'AI Systems Engineering Studio',
   siteUrl: 'https://aparnapradhanportfolio.netlify.app',
   description:
-    'Independent AI engineering studio building workflow systems where deterministic controls, schemas, and human approval surround probabilistic AI.',
+    'We engineer production-ready AI systems that understand business context, execute complex workflows, integrate with existing software, and operate reliably in production.',
   location: 'Remote',
   workStyle: 'Remote-first',
   availability: {
-    status: 'Currently accepting a small number of workflow engagements',
+    status: 'Currently accepting select B2B workflow engineering engagements',
     detail:
-      'Best fit: one document-heavy or exception-heavy process with a named human owner and an existing system of record. Scoping starts with the failure modes, not the model.',
+      'Best fit: organizations with an identifiable manual workflow, existing digital systems, and an internal owner ready to sponsor a production build.',
   },
   positioning: {
-    headline: 'Complex workflows. Intelligent systems. Less manual work.',
-    lede: 'I design and build the layer between messy incoming work and the systems that have to stay correct: extraction, validation, rules, human approval, and audited execution.',
+    headline: 'Make your business workflows intelligent. Not just automated.',
+    lede: 'We engineer production-ready AI systems that connect your data, applications, and business processes to execute complex work with reliability and control.',
   },
 };
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Engineering', href: '#engineering' },
-  { label: 'About', href: '#about' },
+  { label: 'Solutions', href: '/solutions' },
+  { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Engineering', href: '/#engineering' },
+  { label: 'Process', href: '/process' },
+  { label: 'About', href: '/#about' },
 ];
 
-export const navCta = { label: 'Discuss a Project', href: '#contact' };
+export const navCta = { label: 'Discuss your AI project', href: '/#contact' };
 
 // No email key exists on purpose. Add one only when a verified address is
 // supplied by the site owner.

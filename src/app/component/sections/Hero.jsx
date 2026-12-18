@@ -2,11 +2,10 @@ import { Fragment } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 
 const CAPABILITY_STRIP = [
-  'Document intelligence',
-  'Reconciliation',
-  'Workflow automation',
-  'Agentic systems',
-  'Systems integration',
+  'Agentic AI',
+  'Enterprise RAG',
+  'Workflow Automation',
+  'AI Integration',
 ];
 
 const FLOW = [
@@ -52,22 +51,22 @@ export default function Hero() {
   return (
     <section className="hero-product" aria-labelledby="hero-heading">
       <div className="hero-copy">
-        <p className="hero-eyebrow">Independent AI engineering studio</p>
+        <p className="hero-eyebrow">AI Systems Engineering · B2B Operations</p>
         <h1 id="hero-heading" className="hero-headline">
-          Complex workflows. Intelligent systems. Less manual work.
+          Make your business workflows intelligent. Not just automated.
         </h1>
         <p className="hero-lede">
-          I design and build AI-powered systems that process documents, connect fragmented tools,
-          automate operational workflows, and handle exceptions — with deterministic controls and
-          human approval built in.
+          We engineer production-ready AI systems that connect your data, applications, and
+          business processes to execute complex work with deterministic validation and human
+          approval.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary btn-lg" href="#contact">
-            Discuss a Project
+            Discuss an AI project
             <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </a>
           <a className="btn btn-secondary btn-lg" href="#work">
-            Explore Selected Work
+            Explore engineering work
           </a>
         </div>
         <ul className="hero-proof">
@@ -86,7 +85,10 @@ export default function Hero() {
                   <ArrowRight size={16} strokeWidth={2} />
                 </span>
               ) : null}
-              <div className={item.isOutput ? 'hero-flow-output' : 'hero-flow-node'}>
+              <div
+                className={item.isOutput ? 'hero-flow-output' : 'hero-flow-node'}
+                data-stage={item.id}
+              >
                 <span>{item.step}</span>
                 <strong>{item.title}</strong>
                 <small>{item.note}</small>

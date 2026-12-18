@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/ledgerops",
   "tagline": "Multi-client document workflow orchestration for accounting firms: intake, OCR and parsing, evidence-backed extraction, deterministic validation, duplicate and exception handling, mandatory human approval, and an append-only audit trail.",
   "sourceRef": "main",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-18",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

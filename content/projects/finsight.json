@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/Finsight",
   "tagline": "Financial discrepancy resolution for a B2B commerce finance team: deterministic reconciliation, evidence-backed investigation, typed proposals, policy-gated human approval, controlled execution, and independent verification.",
   "sourceRef": "main",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-18",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

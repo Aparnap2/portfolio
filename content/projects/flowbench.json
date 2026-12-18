@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/flowbench",
   "tagline": "Open-source benchmark that compares visual workflow automation (n8n) against custom-coded automation (Python) on the same business workflow, measuring cost per independently verified business outcome.",
   "sourceRef": "main",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-18",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

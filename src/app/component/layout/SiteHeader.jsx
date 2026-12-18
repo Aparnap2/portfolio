@@ -2,14 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { nav, navCta } from '../../../data/site.mjs';
 
-const SECTION_IDS = nav.map((item) => item.href.replace('#', ''));
+const SECTION_IDS = nav
+  .filter((item) => item.href.startsWith('/#'))
+  .map((item) => item.href.slice(2));
 const MOBILE_BREAKPOINT = 900;
 const SPY_OFFSET = 120;
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
   const toggleRef = useRef(null);
@@ -84,27 +88,34 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-nav">
-        <Link className="site-brand" href="/" aria-label="Aparna Pradhan, AI workflow systems — home">
+        <Link className="site-brand" href="/" aria-label="Aparna Pradhan, AI Systems Engineering — home">
           <span className="site-brand-name">Aparna Pradhan</span>
-          <span className="site-brand-sub">AI workflow systems</span>
+          <span className="site-brand-sub">AI Systems Engineering</span>
         </Link>
 
         <nav className="site-nav-links" aria-label="Primary">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              className="site-nav-link"
-              href={item.href}
-              aria-current={activeId === item.href.slice(1) ? 'location' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {nav.map((item) => {
+            const isSection = item.href.startsWith('/#');
+            const isCurrent = isSection
+              ? pathname === '/' && activeId === item.href.slice(2)
+              : pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                className="site-nav-link"
+                href={item.href}
+                aria-current={isCurrent ? (isSection ? 'location' : 'page') : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <a className="site-nav-cta btn btn-primary btn-sm" href={navCta.href}>
+        <Link className="site-nav-cta btn btn-primary btn-sm" href={navCta.href}>
           {navCta.label}
-        </a>
+        </Link>
 
         <button
           ref={toggleRef}
@@ -121,20 +132,27 @@ export default function SiteHeader() {
 
       {open ? (
         <nav ref={mobileMenuRef} id="site-mobile-menu" className="site-mobile-menu" aria-label="Mobile">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              className="site-mobile-link"
-              href={item.href}
-              aria-current={activeId === item.href.slice(1) ? 'location' : undefined}
-              onClick={() => closeMenu(true)}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a className="site-mobile-link" href={navCta.href} onClick={() => closeMenu(true)}>
+          {nav.map((item) => {
+            const isSection = item.href.startsWith('/#');
+            const isCurrent = isSection
+              ? pathname === '/' && activeId === item.href.slice(2)
+              : pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                className="site-mobile-link"
+                href={item.href}
+                aria-current={isCurrent ? (isSection ? 'location' : 'page') : undefined}
+                onClick={() => closeMenu(true)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link className="site-mobile-link" href={navCta.href} onClick={() => closeMenu(true)}>
             {navCta.label}
-          </a>
+          </Link>
         </nav>
       ) : null}
     </header>

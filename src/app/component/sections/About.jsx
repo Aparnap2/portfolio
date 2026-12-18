@@ -6,11 +6,11 @@ export default function About() {
       <div className="section-head">
         <p className="section-kicker">About</p>
         <h2 id="about-heading" className="section-heading">
-          An engineer for the workflow layer
+          Direct engineering access, zero handoffs
         </h2>
         <p className="section-lede">
-          I work on the part of a business that sits between messy incoming work and the systems that
-          have to stay correct.
+          As a solo technical founder, you work directly with the engineer designing, building, and
+          operating your system — no management layers or disconnected delivery teams.
         </p>
       </div>
 
@@ -54,16 +54,16 @@ export default function About() {
 
         <dl className="about-facts">
           <div className="about-fact">
-            <dt>Focus</dt>
-            <dd>Workflow automation · document intelligence · agentic systems</dd>
+            <dt>Wedge</dt>
+            <dd>AI-powered B2B business operations — document-heavy &amp; multi-app workflows</dd>
           </div>
           <div className="about-fact">
             <dt>Approach</dt>
-            <dd>Deterministic controls, with human approval on every irreversible action</dd>
+            <dd>Deterministic controls, schemas, and human approval on every irreversible action</dd>
           </div>
           <div className="about-fact">
-            <dt>Location</dt>
-            <dd>Remote</dd>
+            <dt>Engagement model</dt>
+            <dd>Remote · Direct founder-to-engineer collaboration</dd>
           </div>
         </dl>
       </div>

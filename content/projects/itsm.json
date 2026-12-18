@@ -3,7 +3,7 @@
   "repo": "https://github.com/Aparnap2/ITSM-Self-Healing-Platform",
   "tagline": "Ingests security events from AWS CloudTrail, pgAudit, GitHub, and identity or approval sources; preserves immutable evidence; runs deterministic detection and policy evaluation; selectively invokes bounded agentic investigation; and produces an auditable evidence bundle for a human reviewer.",
   "sourceRef": "main",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-18",
   "verifiedBy": "build-time GitHub ingestion (allowlisted paths only) + curated overlay",
   "decisions": [
     {

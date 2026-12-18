@@ -30,19 +30,27 @@ export default function Technology() {
               ))}
             </ul>
 
-            <ul className="tech-notes">
-              {group.items.map((item) => (
-                <li key={item.name}>
-                  <strong>{item.name}</strong> — {item.note}
-                  {item.evidence ? (
-                    <a href={item.evidence.url} target="_blank" rel="noopener noreferrer">
-                      {item.evidence.label}
-                      <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
+            <details className="tech-details tech-notes-details">
+              <summary>Evidence &amp; engineering notes ({group.items.length})</summary>
+              <div className="tech-body">
+                <ul className="tech-notes">
+                  {group.items.map((item) => (
+                    <li key={item.name}>
+                      <strong>{item.name}</strong> — {item.note}
+                      {item.evidence ? (
+                        <>
+                          {' '}
+                          <a href={item.evidence.url} target="_blank" rel="noopener noreferrer">
+                            {item.evidence.label}
+                            <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
+                          </a>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
           </article>
         ))}
       </div>
