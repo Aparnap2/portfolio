@@ -9,44 +9,12 @@ export default function Engineering() {
       <div className="section-head">
         <p className="section-kicker">Engineering</p>
         <h2 id="engineering-heading" className="section-heading">
-          How dependable AI systems are built
+          AI proposes. Deterministic code decides.
         </h2>
         <p className="section-lede">
-          Six principles decide whether a model can be trusted with operational work. Together they
-          produce a two-lane architecture: a model that interprets and proposes, and code that
-          validates, authorizes, executes, and records.
+          Every system separates probabilistic reasoning from deterministic validation, authorization,
+          and audit logging.
         </p>
-      </div>
-
-      <div className="engineering-grid">
-        {principles.map((principle, index) => {
-          const Icon = ICONS[index] ?? ShieldCheck;
-          return (
-            <article className="principle-card" key={principle.title}>
-              <div className="principle-icon">
-                <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-              </div>
-              <h3 className="principle-title">{principle.title}</h3>
-              <div className="principle-body">
-                <p>
-                  <strong>{principle.summary}</strong>
-                </p>
-                <details className="tech-details principle-details">
-                  <summary>Implementation &amp; evidence</summary>
-                  <div className="tech-body">
-                    <p>{principle.detail}</p>
-                    {principle.evidence ? (
-                      <a href={principle.evidence.url} target="_blank" rel="noopener noreferrer">
-                        {principle.evidence.label}
-                        <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                      </a>
-                    ) : null}
-                  </div>
-                </details>
-              </div>
-            </article>
-          );
-        })}
       </div>
 
       <div className="arch-map">
@@ -74,6 +42,37 @@ export default function Engineering() {
           </ul>
         </div>
       </div>
+
+      <details className="tech-details engineering-details">
+        <summary>Inspect the 6 reliability principles &amp; repository evidence</summary>
+        <div className="tech-body">
+          <div className="engineering-grid">
+            {principles.map((principle, index) => {
+              const Icon = ICONS[index] ?? ShieldCheck;
+              return (
+                <article className="principle-card" key={principle.title}>
+                  <div className="principle-icon">
+                    <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <h3 className="principle-title">{principle.title}</h3>
+                  <div className="principle-body">
+                    <p>
+                      <strong>{principle.summary}</strong>
+                    </p>
+                    <p>{principle.detail}</p>
+                    {principle.evidence ? (
+                      <a href={principle.evidence.url} target="_blank" rel="noopener noreferrer">
+                        {principle.evidence.label}
+                        <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </details>
     </section>
   );
 }

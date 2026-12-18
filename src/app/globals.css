@@ -474,8 +474,30 @@ a:hover {
   min-width: 0;
 }
 
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  background: var(--color-success-dim);
+  color: var(--color-success);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success);
+}
+
 .hero-eyebrow {
-  display: inline-block;
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -1578,6 +1600,11 @@ a:hover {
 
 .principle-details {
   margin-top: 0.85rem;
+  margin-bottom: 0;
+}
+
+.engineering-details {
+  margin-top: 1.25rem;
   margin-bottom: 0;
 }
 

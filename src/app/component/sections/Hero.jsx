@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { site } from '../../../data/site.mjs';
 
 const CAPABILITY_STRIP = [
   'Agentic AI',
@@ -51,6 +52,10 @@ export default function Hero() {
   return (
     <section className="hero-product" aria-labelledby="hero-heading">
       <div className="hero-copy">
+        <div className="hero-status-pill">
+          <span className="status-dot" aria-hidden="true" />
+          <span>{site.availability.status}</span>
+        </div>
         <p className="hero-eyebrow">AI Systems Engineering · B2B Operations</p>
         <h1 id="hero-heading" className="hero-headline">
           Make your business workflows intelligent. Not just automated.
