@@ -9,9 +9,9 @@ import HonestLabel from './storybook/HonestLabel';
 import FinSightWalkthrough from './storybook/FinSightWalkthrough';
 import ClaimOpsWalkthrough from './storybook/ClaimOpsWalkthrough';
 
-const ACCENT = '#8b9cff';
-const ACCENT_DIM = 'rgba(139, 156, 255, 0.14)';
-const LABEL = '#c3ccff';
+const ACCENT = '#38bdf8';
+const ACCENT_DIM = 'rgba(56, 189, 248, 0.12)';
+const LABEL = '#bae6fd';
 const GREEN = '#34d399';
 
 const WALKTHROUGHS = {
