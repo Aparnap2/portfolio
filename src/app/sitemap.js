@@ -39,6 +39,18 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/field-notes`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/playground`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/work/finsight`,
       lastModified,
       changeFrequency: 'monthly',

@@ -3089,6 +3089,219 @@ a:hover {
 }
 
 /* ============================================
+   FIELD MANUAL & PLAYGROUND
+   ============================================ */
+
+.manual-controls {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.manual-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 32rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-tertiary);
+}
+
+.manual-search {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.7rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+.manual-search:focus {
+  outline: none;
+}
+
+.manual-result-count {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-tertiary);
+}
+
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem;
+}
+
+.manual-card {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.manual-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.manual-series {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.manual-card-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.manual-problem {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.manual-details {
+  margin-bottom: 0;
+}
+
+.manual-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.manual-body p {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.manual-faq,
+.manual-medium {
+  margin-top: 3rem;
+}
+
+.manual-faq-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.medium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+/* Playground simulators */
+.playground-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.play-card {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-card);
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  overflow: hidden;
+  box-shadow: inset 0 3px 0 var(--color-accent), var(--shadow-sm);
+}
+
+.play-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.play-head h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.play-lede {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.play-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.play-slider-label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.play-slider-label strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+}
+
+.play-slider-label input[type='range'] {
+  accent-color: var(--color-accent);
+  width: 100%;
+}
+
+.play-output-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.play-metric {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  padding: 0.85rem 1rem;
+}
+
+.play-value {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.play-value.is-success {
+  color: var(--color-success);
+}
+
+.play-value.is-warning {
+  color: var(--color-warning);
+}
+
+.play-value.is-accent {
+  color: var(--color-accent);
+}
+
+/* ============================================
    FOOTER
    ============================================ */
 
