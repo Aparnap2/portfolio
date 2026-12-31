@@ -19,7 +19,7 @@ export const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <p>© {year} Aparna Pradhan · AI Systems Engineering Studio</p>
+        <p>© {year} Aparna Pradhan · Document-to-Outcome Systems</p>
 
         <nav className="site-footer-links" aria-label="Footer">
           {SECTION_LINKS.map((link) => (

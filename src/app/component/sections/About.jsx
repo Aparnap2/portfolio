@@ -4,13 +4,13 @@ export default function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="section-head">
-        <p className="section-kicker">About</p>
+        <p className="section-kicker">Founder field notes</p>
         <h2 id="about-heading" className="section-heading">
-          Direct engineering access, zero handoffs
+          Broad engineering foundation. Narrow entry point.
         </h2>
         <p className="section-lede">
-          As a solo technical founder, you work directly with the engineer designing, building, and
-          operating your system — no management layers or disconnected delivery teams.
+          You work directly with the engineer mapping your workflow, building the deterministic core
+          and model-facing layer, and owning production reliability.
         </p>
       </div>
 
@@ -26,29 +26,29 @@ export default function About() {
               sizes="(max-width: 600px) 60vw, 160px"
             />
             <div className="about-intro-copy">
-          <p>
-            The problems are usually workflow problems: documents that have to become records, tools
-            that do not talk to each other, exceptions that collect in a spreadsheet nobody owns. The
-            work spans systems thinking, full-stack implementation, AI integration, and enough
-            business-process understanding to know which step should be automated and which should
-            stay with a person.
-          </p>
-          <p>
-            Ownership runs end to end: mapping the current process and its failure modes, building the
-            deterministic core and the model-facing layer, then the tests, CI gates, and handover.
-            Nothing is called finished until it is reproducible.
-          </p>
+              <p>
+                Real businesses do not run in tidy schemas. A supplier sends an invoice photo on
+                WhatsApp; a client forwards a scanned PDF; an exception lands in a spreadsheet
+                nobody owns. I engineer systems that accept that messy reality, ground it in
+                deterministic rules, and carry work all the way to a verified outcome.
+              </p>
+              <p>
+                The technology is the means — completed, auditable business work is the product.
+                Every build ships with failure testing, cost-per-outcome visibility, and clear
+                operational handover.
+              </p>
             </div>
           </div>
 
           <details className="tech-details about-education">
-            <summary>Background &amp; education</summary>
+            <summary>Background &amp; builder principles</summary>
             <div className="tech-body">
               <p>Self-directed engineering, business analysis &amp; FP&amp;A design.</p>
               <ul>
-                <li>Financial analysis and FP&amp;A modelling</li>
-                <li>Business process analysis and requirements design</li>
-                <li>Software engineering, systems design, and applied AI</li>
+                <li>Solve an expensive problem, not just an interesting technical problem</li>
+                <li>Never let an LLM silently invent financial or operational data</li>
+                <li>Never equate an API 200 response with a completed business outcome</li>
+                <li>Measure cost per verified transaction, not OCR accuracy alone</li>
               </ul>
             </div>
           </details>
@@ -56,16 +56,16 @@ export default function About() {
 
         <dl className="about-facts">
           <div className="about-fact">
-            <dt>Wedge</dt>
-            <dd>AI-powered B2B business operations — document-heavy &amp; multi-app workflows</dd>
+            <dt>Initial vertical wedge</dt>
+            <dd>US bookkeeping &amp; AP document operations (built around LedgerOps)</dd>
           </div>
           <div className="about-fact">
-            <dt>Approach</dt>
-            <dd>Deterministic controls, schemas, and human approval on every irreversible action</dd>
+            <dt>Core philosophy</dt>
+            <dd>Messy input → structured data → intelligence → action → verified outcome</dd>
           </div>
           <div className="about-fact">
             <dt>Engagement model</dt>
-            <dd>Remote · Direct founder-to-engineer collaboration</dd>
+            <dd>Remote · Direct solo-founder engineering, zero handoffs</dd>
           </div>
         </dl>
       </div>

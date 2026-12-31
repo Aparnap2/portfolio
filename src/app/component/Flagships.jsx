@@ -9,10 +9,10 @@ import HonestLabel from './storybook/HonestLabel';
 import FinSightWalkthrough from './storybook/FinSightWalkthrough';
 import ClaimOpsWalkthrough from './storybook/ClaimOpsWalkthrough';
 
-const ACCENT = '#38bdf8';
-const ACCENT_DIM = 'rgba(56, 189, 248, 0.12)';
-const LABEL = '#bae6fd';
-const GREEN = '#34d399';
+const ACCENT = '#1d4ed8';
+const ACCENT_DIM = 'rgba(29, 78, 216, 0.08)';
+const LABEL = '#1e3a8a';
+const GREEN = '#15803d';
 
 const WALKTHROUGHS = {
   finsight: FinSightWalkthrough,
@@ -64,7 +64,7 @@ function ExplorerMap({ nodes, selected, project }) {
             {i > 0 && <line x1={gap * i - bw / 2 - 24} y1={H / 2} x2={gap * i - bw / 2 - 4} y2={H / 2} stroke={active ? ring : ACCENT} strokeWidth={active ? 2.5 : 1.5} className="flow-dash" />}
             <rect x={cx - bw / 2} y={H / 2 - 32} width={bw} height={64} rx={10} fill={ACCENT_DIM} stroke={active ? ring : ACCENT} strokeWidth={active ? 2.5 : 1.5} strokeDasharray={n.sub === 'human' ? '6 4' : undefined} />
             <text x={cx} y={H / 2 - 4} textAnchor="middle" fill={LABEL} fontSize={12} fontWeight={active ? 700 : 600}>{n.label}</text>
-            <text x={cx} y={H / 2 + 15} textAnchor="middle" fill="#a7aebb" fontSize={11}>{n.sub}</text>
+            <text x={cx} y={H / 2 + 15} textAnchor="middle" fill="#434955" fontSize={11}>{n.sub}</text>
           </g>
         );
       })}
@@ -87,7 +87,7 @@ function ExplorerMapVertical({ nodes, selected, project }) {
             {i > 0 && <line x1={W / 2} y1={i * laneH - 26} x2={W / 2} y2={i * laneH - 4} stroke={active ? ring : ACCENT} strokeWidth={active ? 2.5 : 1.5} className="flow-dash" />}
             <rect x={14} y={cy - 32} width={W - 28} height={64} rx={10} fill={ACCENT_DIM} stroke={active ? ring : ACCENT} strokeWidth={active ? 2.5 : 1.5} strokeDasharray={n.sub === 'human' ? '6 4' : undefined} />
             <text x={W / 2} y={cy - 2} textAnchor="middle" fill={LABEL} fontSize={13} fontWeight={active ? 700 : 600}>{n.label}</text>
-            <text x={W / 2} y={cy + 17} textAnchor="middle" fill="#a7aebb" fontSize={12}>{n.sub}</text>
+            <text x={W / 2} y={cy + 17} textAnchor="middle" fill="#434955" fontSize={12}>{n.sub}</text>
           </g>
         );
       })}

@@ -88,9 +88,9 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-nav">
-        <Link className="site-brand" href="/" aria-label="Aparna Pradhan, AI Systems Engineering — home">
+        <Link className="site-brand" href="/" aria-label="Aparna Pradhan, Document-to-Outcome Systems — home">
           <span className="site-brand-name">Aparna Pradhan</span>
-          <span className="site-brand-sub">AI Systems Engineering</span>
+          <span className="site-brand-sub">Document-to-Outcome Systems</span>
         </Link>
 
         <nav className="site-nav-links" aria-label="Primary">

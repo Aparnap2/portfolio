@@ -1,31 +1,24 @@
 // Site identity, navigation, socials, and contact copy.
-//
-// Plain data only: no imports, no fetching, no JSX. Safe to import from a
-// server component or from a Node test runner.
-//
-// Rules honoured here:
-// - LinkedIn and GitHub are the only contact channels. There is no email
-//   address anywhere in this file, and none should be invented.
-// - Availability copy describes taking on work, never a job search.
+// Plain data only: no imports, no fetching, no JSX, no mailto: or console calls.
 
 export const site = {
   name: 'Aparna Pradhan',
   shortName: 'Aparna',
-  role: 'AI Systems Engineering & Automation Partner',
-  studio: 'AI Systems Engineering Studio',
+  role: 'Document-to-Outcome & Agentic Data Systems Engineer',
+  studio: 'Field-Notes Engineering Studio',
   siteUrl: 'https://aparnapradhanportfolio.netlify.app',
   description:
-    'We engineer production-ready AI systems that understand business context, execute complex workflows, integrate with existing software, and operate reliably in production.',
+    'End-to-end intelligent business systems that turn messy inputs — documents, emails, WhatsApp photos, spreadsheets, APIs, and events — into verified, completed business outcomes.',
   location: 'Remote',
   workStyle: 'Remote-first',
   availability: {
-    status: 'Currently accepting select B2B workflow engineering engagements',
+    status: 'Accepting select pilot & implementation engagements',
     detail:
-      'Best fit: organizations with an identifiable manual workflow, existing digital systems, and an internal owner ready to sponsor a production build.',
+      'Best fit: a repetitive, information-heavy process with real volume, existing business software, and an owner ready to measure cost per verified outcome.',
   },
   positioning: {
-    headline: 'Make your business workflows intelligent. Not just automated.',
-    lede: 'We engineer production-ready AI systems that connect your data, applications, and business processes to execute complex work with reliability and control.',
+    headline: 'Turn messy business inputs into completed, verified work.',
+    lede: 'Data engineering is the foundation. Applied AI is the capability. Completed business operations are the product — documents are simply the sharpest entry point.',
   },
 };
 
@@ -38,10 +31,8 @@ export const nav = [
   { label: 'About', href: '/#about' },
 ];
 
-export const navCta = { label: 'Discuss your AI project', href: '/#contact' };
+export const navCta = { label: 'Start a project', href: '/#contact' };
 
-// No email key exists on purpose. Add one only when a verified address is
-// supplied by the site owner.
 export const socials = [
   {
     label: 'GitHub',
@@ -56,11 +47,10 @@ export const socials = [
 ];
 
 export const contact = {
-  kicker: 'Contact',
-  heading: 'Have a workflow that is still running on manual effort?',
+  kicker: 'Start a conversation',
+  heading: 'Have a messy process that still ends in manual work?',
   copy: [
-    'Most workflow problems start the same way: a document arrives, someone retypes fields into another system, and the exceptions collect in a spreadsheet nobody owns.',
-    'Send me the process that still depends on that manual step. I will tell you which parts can be deterministic, which parts need a model, and where a human has to stay in the loop.',
+    'Send the workflow: WhatsApp photos, PDFs, emails, spreadsheets, or disconnected APIs. I will map what should be deterministic, where AI earns its place, and where human approval stays.',
   ],
   primary: {
     label: 'Start a conversation on LinkedIn',
@@ -70,5 +60,5 @@ export const contact = {
     label: 'Review the code on GitHub',
     href: 'https://github.com/Aparnap2',
   },
-  note: 'Email available on request.',
+  note: 'Direct email available on request.',
 };

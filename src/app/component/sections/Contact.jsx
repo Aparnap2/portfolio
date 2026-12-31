@@ -96,11 +96,11 @@ export default function Contact() {
       <div className="contact-panel">
         <p className="section-kicker">Start a conversation</p>
         <h2 id="contact-heading" className="contact-heading">
-          Discuss your AI project
+          Turn one messy process into a verified outcome
         </h2>
         <p className="contact-copy">
-          Share your work email and the manual bottleneck. Takes 30 seconds — no long intake calls
-          required.
+          Share your work email and the workflow bottleneck — WhatsApp photos, PDFs, emails,
+          spreadsheets, or disconnected APIs. Takes 30 seconds.
         </p>
 
         <div className="inquiry-mode" role="group" aria-label="Inquiry type">

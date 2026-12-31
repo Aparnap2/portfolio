@@ -1,4 +1,5 @@
 import { ArrowUpRight, Braces, Lock, RotateCcw, ScrollText, ShieldCheck, UserCheck } from 'lucide-react';
+import { contrastItems, responsibilityMatrix } from '../../../data/blueprint.mjs';
 import { lanes, principles } from '../../../data/engineering.mjs';
 
 const ICONS = [ShieldCheck, Braces, UserCheck, RotateCcw, ScrollText, Lock];
@@ -7,14 +8,39 @@ export default function Engineering() {
   return (
     <section id="engineering" className="section-shell" aria-labelledby="engineering-heading">
       <div className="section-head">
-        <p className="section-kicker">Engineering</p>
+        <p className="section-kicker">Engineering philosophy</p>
         <h2 id="engineering-heading" className="section-heading">
-          AI proposes. Deterministic code decides.
+          AI where intelligence is needed. Code where correctness matters.
         </h2>
         <p className="section-lede">
-          Every system separates probabilistic reasoning from deterministic validation, authorization,
-          and audit logging.
+          Production engineering begins where the happy path ends. Humans keep judgment, policy, and
+          accountability.
         </p>
+      </div>
+
+      <div className="contrast-board" aria-label="Happy path versus real-world engineering">
+        <div className="contrast-col contrast-happy">
+          <p className="contrast-label">The happy path (demos)</p>
+          <ul>
+            {contrastItems.map((item) => (
+              <li key={item.label}>
+                <strong>{item.label}</strong>
+                <span>{item.happy}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="contrast-col contrast-real">
+          <p className="contrast-label">The real world (production engineering)</p>
+          <ul>
+            {contrastItems.map((item) => (
+              <li key={item.label}>
+                <strong>{item.label}</strong>
+                <span>{item.real}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="arch-map">
@@ -44,8 +70,17 @@ export default function Engineering() {
       </div>
 
       <details className="tech-details engineering-details">
-        <summary>Inspect the 6 reliability principles &amp; repository evidence</summary>
+        <summary>Responsibility matrix &amp; 6 reliability principles</summary>
         <div className="tech-body">
+          <div className="matrix-grid">
+            {responsibilityMatrix.map((row) => (
+              <div className="matrix-row" key={row.tool}>
+                <span className="matrix-tool">{row.tool}</span>
+                <span className="matrix-role">{row.role}</span>
+              </div>
+            ))}
+          </div>
+
           <div className="engineering-grid">
             {principles.map((principle, index) => {
               const Icon = ICONS[index] ?? ShieldCheck;

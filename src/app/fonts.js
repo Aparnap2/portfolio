@@ -1,4 +1,4 @@
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
 
 // Primary sans-serif. Exposes `--font-inter` for design tokens.
 export const inter = Inter({
@@ -8,7 +8,16 @@ export const inter = Inter({
   weight: ['400', '500', '600', '700'],
 });
 
-// Primary monospace. Exposes `--font-jetbrains-mono` for code and labels.
+// Editorial serif display font for headlines on warm archival paper.
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  weight: ['400'],
+  style: ['normal', 'italic'],
+});
+
+// Primary monospace. Exposes `--font-jetbrains-mono` for indices, specs, and labels.
 export const jetBrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',

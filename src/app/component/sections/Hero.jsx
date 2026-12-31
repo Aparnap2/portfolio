@@ -1,54 +1,16 @@
-import { Fragment } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+'use client';
+
+import { useState } from 'react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import { pipelineLayers } from '../../../data/blueprint.mjs';
 import { site } from '../../../data/site.mjs';
 
-const CAPABILITY_STRIP = [
-  'Agentic AI',
-  'Enterprise RAG',
-  'Workflow Automation',
-  'AI Integration',
-];
-
-const FLOW = [
-  {
-    id: 'intake',
-    step: '01 · Intake',
-    title: 'Messy inputs',
-    note: 'Scans, PDFs, email bodies, exports',
-    checks: [],
-  },
-  {
-    id: 'extract',
-    step: '02 · Extract',
-    title: 'Bounded extraction',
-    note: 'Schema-constrained fields, source span per value',
-    checks: [],
-  },
-  {
-    id: 'validate',
-    step: '03 · Validate',
-    title: 'Deterministic validation',
-    note: 'Types, exact arithmetic, business rules',
-    checks: ['schema-bound', 'no model arithmetic'],
-  },
-  {
-    id: 'approve',
-    step: '04 · Approve',
-    title: 'Human approval',
-    note: 'Irreversible actions stay with a person',
-    checks: ['approval required'],
-  },
-  {
-    id: 'output',
-    step: '05 · Output',
-    title: 'Audited output',
-    note: 'Record, source spans, and decision trail retained',
-    checks: ['audit sealed'],
-    isOutput: true,
-  },
-];
+const INPUT_PILLS = ['WhatsApp photo', 'PDF & scans', 'Emails', 'Spreadsheets', 'APIs & events'];
 
 export default function Hero() {
+  const [activeId, setActiveId] = useState(pipelineLayers[0].id);
+  const active = pipelineLayers.find((layer) => layer.id === activeId) ?? pipelineLayers[0];
+
   return (
     <section className="hero-product" aria-labelledby="hero-heading">
       <div className="hero-copy">
@@ -56,72 +18,83 @@ export default function Hero() {
           <span className="status-dot" aria-hidden="true" />
           <span>{site.availability.status}</span>
         </div>
-        <p className="hero-eyebrow">AI Systems Engineering · B2B Operations</p>
+        <p className="hero-eyebrow">Document-to-Outcome · Vertical Agentic Systems</p>
         <h1 id="hero-heading" className="hero-headline">
-          Make your business workflows intelligent. Not just automated.
+          Turn messy business inputs into <em>completed, verified work.</em>
         </h1>
         <p className="hero-lede">
-          We engineer production-ready AI systems that connect your data, applications, and
-          business processes to execute complex work with deterministic validation and human
-          approval.
+          Documents are the entry wedge. Data pipelines are the foundation. Applied AI and bounded
+          agents handle ambiguity and execution — so work actually finishes inside your existing
+          software.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary btn-lg" href="#contact">
-            Discuss an AI project
+            Start a project
             <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </a>
           <a className="btn btn-secondary btn-lg" href="#work">
-            Explore engineering work
+            See LedgerOps &amp; work
           </a>
         </div>
-        <ul className="hero-proof">
-          {CAPABILITY_STRIP.map((item) => (
+        <ul className="hero-proof" aria-label="Accepted business input channels">
+          {INPUT_PILLS.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
 
-      <div className="hero-visual" role="group" aria-label="Workflow transformation: messy inputs become audited output">
+      <div
+        className="hero-visual"
+        role="group"
+        aria-label="Interactive five-layer outcome architecture"
+      >
         <div className="hero-visual-bar">
           <span className="hero-visual-title">
             <span className="status-dot" aria-hidden="true" />
-            Bounded AI Pipeline
+            Input → Outcome Architecture
           </span>
-          <span className="hero-visual-tag">5-stage control flow</span>
+          <span className="hero-visual-tag">click any layer</span>
         </div>
-        <div className="hero-flow">
-          {FLOW.map((item, index) => (
-            <Fragment key={item.id}>
-              {index > 0 ? (
-                <span className="hero-flow-arrow" aria-hidden="true">
-                  <ArrowRight size={16} strokeWidth={2} />
-                </span>
-              ) : null}
-              <div
-                className={item.isOutput ? 'hero-flow-output' : 'hero-flow-node'}
-                data-stage={item.id}
+
+        <div className="hero-pipeline-tabs" role="tablist" aria-label="Architecture layers">
+          {pipelineLayers.map((layer) => {
+            const isSelected = layer.id === active.id;
+            return (
+              <button
+                key={layer.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                data-outcome={layer.isOutcome ? 'true' : undefined}
+                className={`hero-layer-btn${isSelected ? ' is-active' : ''}`}
+                onClick={() => setActiveId(layer.id)}
               >
-                <span>{item.step}</span>
-                <strong>{item.title}</strong>
-                <small>{item.note}</small>
-                {item.checks.length > 0 ? (
-                  <ul>
-                    {item.checks.map((check) => (
-                      <li key={check}>
-                        <Check size={12} strokeWidth={3} aria-hidden="true" />
-                        {check}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            </Fragment>
-          ))}
+                <span className="hero-layer-step">{layer.step}</span>
+                <span className="hero-layer-name">{layer.name}</span>
+                <span className="hero-layer-short">{layer.short}</span>
+              </button>
+            );
+          })}
         </div>
-        <div className="hero-metrics">
-          <span className="hero-metric">schema-bound</span>
-          <span className="hero-metric">approval required</span>
-          <span className="hero-metric">audit sealed</span>
+
+        <div className="hero-layer-detail" role="tabpanel" aria-live="polite">
+          <div className="hero-layer-detail-row">
+            <span className="capability-label">Inputs</span>
+            <p>{active.inputs}</p>
+          </div>
+          <div className="hero-layer-detail-row">
+            <span className="capability-label">Controls</span>
+            <p>{active.controls}</p>
+          </div>
+          <div className="hero-layer-detail-row is-risk">
+            <span className="capability-label">When things go wrong</span>
+            <p>{active.recovery}</p>
+          </div>
+        </div>
+
+        <div className="hero-self-heal">
+          <RotateCcw size={13} strokeWidth={2} aria-hidden="true" />
+          <span>Self-healing loop: Failure → Retry → Recovery → Human escalation → Resume</span>
         </div>
       </div>
     </section>

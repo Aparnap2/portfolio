@@ -1,14 +1,14 @@
 import './globals.css';
-import { inter, jetBrainsMono } from './fonts';
+import { instrumentSerif, inter, jetBrainsMono } from './fonts';
 import SiteHeader from './component/layout/SiteHeader';
 import { Footer } from './component/footer';
 
 const SITE_URL = 'https://aparnapradhanportfolio.netlify.app';
 const SITE_NAME = 'Aparna Pradhan';
-const SITE_TITLE = 'Aparna Pradhan — AI workflow systems';
+const SITE_TITLE = 'Aparna Pradhan — Document-to-Outcome & Agentic Data Systems';
 const SITE_DESCRIPTION =
-  'Independent AI engineering studio building bounded AI systems inside deterministic, auditable workflows with human-approved actions.';
-const SOCIAL_IMAGE_ALT = 'Aparna Pradhan — AI workflow systems';
+  'End-to-end intelligent business systems that turn messy inputs — documents, emails, WhatsApp photos, APIs, and events — into verified, completed business outcomes.';
+const SOCIAL_IMAGE_ALT = 'Aparna Pradhan — Document-to-Outcome Automation';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -85,13 +85,13 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#07090e',
-  colorScheme: 'dark',
+  themeColor: '#f7f5f0',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}>
       <body className={`${inter.className} antialiased`}>
         <a className="skip-link" href="#main-content">
           Skip to content
