@@ -29,8 +29,10 @@ export default function Hero() {
         </p>
         <div className="hero-thesis-bar" aria-label="End-to-end engineering thesis">
           <span>Documents · APIs · Emails · Spreadsheets · Events</span>
-          <span className="hero-thesis-arrow" aria-hidden="true">→</span>
-          <strong>Verified, measurable business work</strong>
+          <strong>
+            <span className="hero-thesis-arrow" aria-hidden="true">→ </span>
+            Verified, measurable business work
+          </strong>
         </div>
         <div className="hero-actions">
           <a className="btn btn-primary btn-lg" href="#contact">
@@ -64,25 +66,30 @@ export default function Hero() {
         <div className="hero-pipeline-tabs" role="tablist" aria-label="Architecture layers">
           {pipelineLayers.map((layer) => {
             const isSelected = layer.id === active.id;
+            const shortLabel = layer.name.split(' ')[0];
             return (
               <button
                 key={layer.id}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-label={`${layer.step} ${layer.name}`}
                 data-outcome={layer.isOutcome ? 'true' : undefined}
                 className={`hero-layer-btn${isSelected ? ' is-active' : ''}`}
                 onClick={() => setActiveId(layer.id)}
               >
                 <span className="hero-layer-step">{layer.step}</span>
-                <span className="hero-layer-name">{layer.name}</span>
-                <span className="hero-layer-short">{layer.short}</span>
+                <span className="hero-layer-name">{shortLabel}</span>
               </button>
             );
           })}
         </div>
 
         <div className="hero-layer-detail" role="tabpanel" aria-live="polite">
+          <div className="hero-layer-detail-head">
+            <span className="hero-layer-step">{active.step} / 05</span>
+            <strong>{active.name}</strong>
+          </div>
           <div className="hero-layer-detail-row">
             <span className="capability-label">Inputs</span>
             <p>{active.inputs}</p>

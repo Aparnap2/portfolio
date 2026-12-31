@@ -12,7 +12,7 @@ export const site = {
   location: 'Remote',
   workStyle: 'Remote-first',
   availability: {
-    status: 'Accepting select pilot & implementation engagements',
+    status: 'Open for select pilot builds',
     detail:
       'Best fit: a repetitive, information-heavy process with real volume, existing business software, and an owner ready to measure cost per verified outcome.',
   },

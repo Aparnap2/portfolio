@@ -63,16 +63,17 @@ export default function SiteHeader() {
     firstLink?.focus({ preventScroll: true });
   }, [open]);
 
-  // Scroll spy for the four in-page nav destinations only.
+  // Scroll spy across all homepage sections so highlights clear on intermediate sections.
   useEffect(() => {
+    const ALL_SECTIONS = ['solutions', 'work', 'capabilities', 'workflows', 'engineering', 'lab', 'about', 'contact'];
     const updateActive = () => {
       let current = '';
-      for (const id of SECTION_IDS) {
+      for (const id of ALL_SECTIONS) {
         const element = document.getElementById(id);
         if (!element) continue;
         if (element.getBoundingClientRect().top <= SPY_OFFSET) current = id;
       }
-      setActiveId(current);
+      setActiveId(SECTION_IDS.includes(current) ? current : '');
     };
 
     updateActive();

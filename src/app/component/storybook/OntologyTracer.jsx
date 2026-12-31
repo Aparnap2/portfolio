@@ -41,7 +41,7 @@ export default function OntologyTracer() {
 
   return (
     <div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }} role="group" aria-label="Choose a business entity">
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '1.25rem' }} role="group" aria-label="Choose a business entity">
         {names.map((n) => (
           <button
             key={n}
@@ -50,6 +50,8 @@ export default function OntologyTracer() {
             aria-pressed={n === entity}
             className="btn btn-sm pill-btn"
             style={{
+              padding: '0.3rem 0.65rem',
+              fontSize: '0.78rem',
               background: n === entity ? 'var(--color-accent-dim)' : 'var(--color-bg-elevated)',
               border: `1px solid ${n === entity ? 'var(--color-border-active)' : 'var(--color-border-subtle)'}`,
               color: n === entity ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
