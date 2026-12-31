@@ -31,7 +31,7 @@ export const nav = [
   { label: 'About', href: '/#about' },
 ];
 
-export const navCta = { label: 'Start a project', href: '/#contact' };
+export const navCta = { label: 'Discuss a workflow', href: '/#contact' };
 
 export const socials = [
   {

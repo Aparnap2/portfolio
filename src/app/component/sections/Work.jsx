@@ -1,24 +1,53 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import LedgerOpsShowcase from './LedgerOpsShowcase';
 import Flagships from '../Flagships';
+
+const COMMERCIAL_ARTIFACTS = [
+  'Source code & deployment',
+  'Architecture documentation',
+  'API & integration docs',
+  'Test & evaluation reports',
+  'Failure recovery procedures',
+  'Operational dashboard',
+  'Runbooks & handover',
+  'Maintenance arrangements',
+];
 
 export default function Work() {
   return (
     <section id="work" className="section-shell" aria-labelledby="work-heading">
       <div className="section-head">
-        <p className="section-kicker">Flagship implementation &amp; reusable foundations</p>
+        <p className="section-kicker">Flagship implementation &amp; deliverables</p>
         <h2 id="work-heading" className="section-heading">
           One vertical flagship. A broader Document-to-Outcome capability.
         </h2>
         <p className="section-lede">
           <strong>LedgerOps</strong> is the initial vertical implementation for bookkeeping and AP
-          operations — not the entire identity. Below it sit the reusable engineering assets that
-          supply data ingestion, reconciliation, durable recovery, and evidence-bound case handling.
+          operations — not the entire identity. Below it sit the reusable engineering assets and
+          every artifact included in a complete engagement.
         </p>
       </div>
 
       <LedgerOpsShowcase />
+
+      <div className="deliverable-strip" aria-label="Included commercial deliverables">
+        <div className="deliverable-strip-head">
+          <span className="section-overline">What clients receive</span>
+          <Link href="/process" className="deliverable-strip-link">
+            Full 90-day pilot &amp; Packages A–E
+            <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="deliverable-strip-grid">
+          {COMMERCIAL_ARTIFACTS.map((item) => (
+            <li key={item}>
+              <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <details className="tech-details work-archive-details">
         <summary>Inspect all 7 engineering repositories &amp; case studies</summary>
@@ -29,15 +58,12 @@ export default function Work() {
 
       <div className="conversion-strip">
         <p>
-          <strong>Not just an OCR integration or an n8n workflow.</strong> You receive a complete,
-          documented, deployed, and maintainable system.
+          <strong>Not just an OCR integration or an n8n workflow.</strong> Bring a messy process and
+          get a complete, documented, deployed, and maintainable system.
         </p>
         <div className="conversion-strip-actions">
-          <Link href="/process" className="btn btn-secondary btn-sm">
-            90-day pilot &amp; deliverables
-          </Link>
           <a href="#contact" className="btn btn-primary btn-sm">
-            Start a pilot conversation
+            Discuss a workflow
             <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           </a>
         </div>

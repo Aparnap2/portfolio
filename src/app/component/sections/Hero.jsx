@@ -23,9 +23,8 @@ export default function Hero() {
           Messy input → <em>Verified business outcome.</em>
         </h1>
         <p className="hero-lede">
-          Not another OCR tool or workflow agency. Bring a messy business process and get a
-          complete, documented, deployed, and maintainable system — including what happens after the
-          AI produces its answer.
+          From scattered documents, emails, and business data to verified operational work. I build
+          and maintain the systems that connect the entire process.
         </p>
         <div className="hero-thesis-bar" aria-label="End-to-end engineering thesis">
           <span>Documents · APIs · Emails · Spreadsheets · Events</span>
@@ -36,11 +35,11 @@ export default function Hero() {
         </div>
         <div className="hero-actions">
           <a className="btn btn-primary btn-lg" href="#contact">
-            Start a project
+            Discuss a workflow
             <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
           </a>
           <a className="btn btn-secondary btn-lg" href="#work">
-            See LedgerOps &amp; work
+            Explore LedgerOps
           </a>
         </div>
         <ul className="hero-proof" aria-label="Accepted business input channels">

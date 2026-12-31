@@ -988,6 +988,208 @@ a:hover {
   margin-bottom: 0;
 }
 
+/* Scenario walkthrough & synthetic inbox preview */
+.scenario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.scenario-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+}
+
+.scenario-file-pill strong {
+  color: var(--color-text-primary);
+}
+
+.scenario-path-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.scenario-path-toggle:hover {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.scenario-path-toggle.is-failure {
+  border-color: var(--color-warning);
+  background: var(--color-warning-dim);
+  color: var(--color-warning);
+}
+
+.stage-detail-card.is-failure-view {
+  border-color: rgba(194, 65, 12, 0.35);
+  background: linear-gradient(180deg, var(--color-warning-dim), var(--color-bg-primary) 28%);
+}
+
+.scenario-nav-btns {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.scenario-artifact {
+  margin: 0 0 0.8rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-accent-strong);
+  overflow-x: auto;
+}
+
+.inbox-preview {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.inbox-head,
+.inbox-row {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(8rem, 1.3fr) 6rem 7.5rem minmax(9rem, 1.1fr);
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  min-width: 34rem;
+  font-size: 0.8rem;
+}
+
+.inbox-head {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-secondary);
+}
+
+.inbox-row + .inbox-row {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.inbox-id,
+.inbox-amount {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.inbox-route {
+  color: var(--color-text-tertiary);
+}
+
+.inbox-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.inbox-status.is-success {
+  color: var(--color-success);
+}
+
+.inbox-status.is-warning {
+  color: var(--color-warning);
+}
+
+.inbox-status.is-accent {
+  color: var(--color-accent);
+}
+
+/* Tangible deliverables strip */
+.deliverable-strip {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.deliverable-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.deliverable-strip-head .section-overline {
+  margin-bottom: 0;
+}
+
+.deliverable-strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.deliverable-strip-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+}
+
+.deliverable-strip-grid li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--color-text-primary);
+}
+
+.deliverable-strip-grid svg {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .deliverable-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .deliverable-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Value Equation Card */
 .value-equation-card {
   margin-bottom: 1.25rem;
@@ -2766,8 +2968,8 @@ a:hover {
 body {
   background-color: var(--color-bg-primary);
   background-image:
-    linear-gradient(rgba(20, 22, 26, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 22, 26, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(20, 22, 26, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 22, 26, 0.022) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
