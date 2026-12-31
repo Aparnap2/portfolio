@@ -50,8 +50,14 @@ export default function Work() {
       </div>
 
       <details className="tech-details work-archive-details">
-        <summary>Inspect all 7 engineering repositories &amp; case studies</summary>
+        <summary>Inspect curated engineering repositories &amp; case studies</summary>
         <div className="tech-body">
+          <div style={{ marginBottom: '1rem' }}>
+            <Link href="/repos" className="btn btn-secondary btn-sm">
+              Browse fresh top 10 GitHub repos &amp; Mermaid READMEs
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
           <Flagships />
         </div>
       </details>
