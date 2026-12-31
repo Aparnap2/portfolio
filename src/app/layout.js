@@ -101,7 +101,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <a className="mobile-floating-cta btn btn-primary btn-sm" href="/#contact">
-          Discuss your AI project →
+          Start a project →
         </a>
         <Footer />
       </body>

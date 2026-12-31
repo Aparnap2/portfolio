@@ -75,9 +75,9 @@ const SCENARIOS = {
 };
 
 const verdictColor = {
-  pass: { border: 'rgba(52, 211, 153, 0.45)', text: '#34d399' },
-  route: { border: 'rgba(245, 181, 68, 0.45)', text: '#f5b544' },
-  block: { border: 'rgba(239, 68, 68, 0.5)', text: '#f87171' },
+  pass: { border: 'rgba(21, 128, 61, 0.4)', text: 'var(--color-success)' },
+  route: { border: 'rgba(194, 65, 12, 0.4)', text: 'var(--color-warning)' },
+  block: { border: 'rgba(185, 28, 28, 0.45)', text: 'var(--color-error)' },
 };
 
 export default function ConceptLab() {
@@ -117,9 +117,9 @@ export default function ConceptLab() {
           <p style={{ fontSize: '0.75rem', color: 'var(--color-text-tertiary)', margin: '0 0 0.5rem' }}>Kind: {s.proposal.kind} · probabilistic</p>
           <p style={{ fontSize: '1rem', color: 'var(--color-text-primary)', lineHeight: 1.6, margin: '0 0 0.75rem' }}>“{s.proposal.text}”</p>
           {s.proposal.figures.map((f) => (
-            <p key={f} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#c3ccff', margin: '0 0 0.25rem' }}>{f}</p>
+            <p key={f} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-accent-strong)', margin: '0 0 0.25rem' }}>{f}</p>
           ))}
-          <p style={{ fontSize: '0.8rem', color: s.proposal.citesEvidence ? '#34d399' : '#f5b544', margin: '0.5rem 0 0' }}>
+          <p style={{ fontSize: '0.8rem', color: s.proposal.citesEvidence ? 'var(--color-success)' : 'var(--color-warning)', margin: '0.5rem 0 0' }}>
             {s.proposal.citesEvidence ? 'Cites evidence' : 'Cites no evidence'}
             {s.proposal.requestsAction ? ` · requests action: ${s.proposal.requestsAction}` : ' · requests no action'}
           </p>
@@ -132,7 +132,7 @@ export default function ConceptLab() {
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {s.checks.map((c) => (
               <li key={c.name} style={{ fontSize: '0.875rem', lineHeight: 1.5 }}>
-                <span aria-hidden="true" style={{ color: c.pass ? '#34d399' : '#f87171', fontWeight: 700 }}>
+                <span aria-hidden="true" style={{ color: c.pass ? 'var(--color-success)' : 'var(--color-error)', fontWeight: 700 }}>
                   {c.pass ? '✓' : '✕'}{' '}
                 </span>
                 <strong style={{ color: 'var(--color-text-primary)' }}>{c.name}</strong>
@@ -146,7 +146,7 @@ export default function ConceptLab() {
 
       <div
         aria-live="polite"
-        style={{ marginTop: '1rem', border: `1px solid ${v.border}`, borderRadius: 'var(--radius-lg)', padding: '1rem 1.25rem', background: 'rgba(255,255,255,0.02)' }}
+        style={{ marginTop: '1rem', border: `1px solid ${v.border}`, borderRadius: 'var(--radius-lg)', padding: '1rem 1.25rem', background: 'var(--color-bg-card)' }}
       >
         <p style={{ margin: 0, fontWeight: 700, color: v.text }}>{s.verdict.title}</p>
         <p style={{ margin: '0.35rem 0 0', fontSize: '0.9rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>{s.verdict.detail}</p>
@@ -167,7 +167,7 @@ export default function ConceptLab() {
       {showNotes && (
         <div style={{ marginTop: '0.75rem', fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.7, borderLeft: '2px solid var(--color-border-emphasis)', paddingLeft: '1rem' }}>
           <p style={{ margin: '0 0 0.5rem' }}>The model may propose. Application code decides whether that proposal satisfies the contract. In the real systems this is: typed assertions with evidence references → deterministic checks (schema, evidence, authorization, boundary) → policy routing (accept, degrade, block) → human approval for consequential actions.</p>
-          <p style={{ margin: 0 }}>References: <a style={{ color: '#c3ccff' }} href="https://github.com/Aparnap2/Finsight/blob/main/docs/adr/ADR-007-no-llm-calculations.md" target="_blank" rel="noopener noreferrer">FinSight ADR-007</a>, <a style={{ color: '#c3ccff' }} href="https://github.com/Aparnap2/Finsight/blob/main/docs/adr/ADR-009-validation-harness.md" target="_blank" rel="noopener noreferrer">ADR-009</a>, <a style={{ color: '#c3ccff' }} href="https://github.com/Aparnap2/Claim_Ops/blob/main/docs/adr/008-agent-mutation-boundary.md" target="_blank" rel="noopener noreferrer">ClaimOps ADR-008</a>.</p>
+          <p style={{ margin: 0 }}>References: <a style={{ color: 'var(--color-accent)' }} href="https://github.com/Aparnap2/Finsight/blob/main/docs/adr/ADR-007-no-llm-calculations.md" target="_blank" rel="noopener noreferrer">FinSight ADR-007</a>, <a style={{ color: 'var(--color-accent)' }} href="https://github.com/Aparnap2/Finsight/blob/main/docs/adr/ADR-009-validation-harness.md" target="_blank" rel="noopener noreferrer">ADR-009</a>, <a style={{ color: 'var(--color-accent)' }} href="https://github.com/Aparnap2/Claim_Ops/blob/main/docs/adr/008-agent-mutation-boundary.md" target="_blank" rel="noopener noreferrer">ClaimOps ADR-008</a>.</p>
         </div>
       )}
     </div>

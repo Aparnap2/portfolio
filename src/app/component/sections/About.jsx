@@ -1,10 +1,12 @@
 import Image from 'next/image';
+import { outcomeMetrics } from '../../../data/blueprint.mjs';
+import HonestLabel from '../storybook/HonestLabel';
 
 export default function About() {
   return (
     <section id="about" className="section-shell" aria-labelledby="about-heading">
       <div className="section-head">
-        <p className="section-kicker">Founder field notes</p>
+        <p className="section-kicker">Commercial model &amp; founder field notes</p>
         <h2 id="about-heading" className="section-heading">
           Broad engineering foundation. Narrow entry point.
         </h2>
@@ -12,6 +14,24 @@ export default function About() {
           You work directly with the engineer mapping your workflow, building the deterministic core
           and model-facing layer, and owning production reliability.
         </p>
+      </div>
+
+      <div className="value-equation-card">
+        <div className="value-equation-top">
+          <span className="section-overline">How value is measured</span>
+          <HonestLabel
+            kind="Conceptual"
+            note="Measurement framework used during pilots — not a claim of past client ROI."
+          />
+        </div>
+        <p className="value-formula">
+          Net Value = Labour Avoided + Error Costs Avoided + Revenue Impact − Total Operating Costs
+        </p>
+        <ul className="metrics-pill-row" aria-label="Core outcome metrics tracked">
+          {outcomeMetrics.map((metric) => (
+            <li key={metric}>{metric}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="about-grid">

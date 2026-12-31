@@ -42,7 +42,7 @@ export default function ClaimOpsWalkthrough() {
 
   return (
     <div>
-      <div role="note" aria-label="Read-only guarantee" style={{ border: '1px solid rgba(52, 211, 153, 0.45)', borderLeft: '3px solid var(--color-success)', borderRadius: 'var(--radius-md)', padding: '0.75rem 0.9rem', marginBottom: '1.25rem', background: 'rgba(52, 211, 153, 0.06)', lineHeight: 1.55 }}>
+      <div role="note" aria-label="Read-only guarantee" style={{ border: '1px solid rgba(21, 128, 61, 0.35)', borderLeft: '3px solid var(--color-success)', borderRadius: 'var(--radius-md)', padding: '0.75rem 0.9rem', marginBottom: '1.25rem', background: 'var(--color-success-dim)', lineHeight: 1.55 }}>
         <p style={guaranteeEyebrow}>⬒ READ-ONLY GUARANTEE</p>
         <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-primary)' }}>
           The AI investigates and prepares evidence — it <strong style={{ color: 'var(--color-success)' }}>cannot approve, deny, or pay</strong> this claim.
@@ -58,9 +58,9 @@ export default function ClaimOpsWalkthrough() {
             style={{
               ...pill,
               fontWeight: i === stage ? 600 : 400,
-              border: `1px solid ${i === stage ? 'rgba(52, 211, 153, 0.55)' : 'var(--color-border-subtle)'}`,
+              border: `1px solid ${i === stage ? 'rgba(21, 128, 61, 0.5)' : 'var(--color-border-subtle)'}`,
               color: i <= stage ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
-              background: i === stage ? 'rgba(52, 211, 153, 0.1)' : 'transparent',
+              background: i === stage ? 'var(--color-success-dim)' : 'transparent',
             }}
           >
             {i < stage && <span aria-hidden="true" style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓ </span>}

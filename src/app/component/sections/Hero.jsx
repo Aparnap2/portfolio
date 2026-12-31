@@ -20,13 +20,18 @@ export default function Hero() {
         </div>
         <p className="hero-eyebrow">Document-to-Outcome · Vertical Agentic Systems</p>
         <h1 id="hero-heading" className="hero-headline">
-          Turn messy business inputs into <em>completed, verified work.</em>
+          Messy input → <em>Verified business outcome.</em>
         </h1>
         <p className="hero-lede">
-          Documents are the entry wedge. Data pipelines are the foundation. Applied AI and bounded
-          agents handle ambiguity and execution — so work actually finishes inside your existing
-          software.
+          Not another OCR tool or workflow agency. Bring a messy business process and get a
+          complete, documented, deployed, and maintainable system — including what happens after the
+          AI produces its answer.
         </p>
+        <div className="hero-thesis-bar" aria-label="End-to-end engineering thesis">
+          <span>Documents · APIs · Emails · Spreadsheets · Events</span>
+          <span className="hero-thesis-arrow" aria-hidden="true">→</span>
+          <strong>Verified, measurable business work</strong>
+        </div>
         <div className="hero-actions">
           <a className="btn btn-primary btn-lg" href="#contact">
             Start a project

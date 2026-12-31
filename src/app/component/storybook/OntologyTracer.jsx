@@ -78,7 +78,7 @@ export default function OntologyTracer() {
             }}
           >
             <strong style={{ color: 'var(--color-text-primary)' }}>{entity}</strong>
-            <span style={{ color: '#8b9cff' }}>{r.rel}</span>
+            <span style={{ color: 'var(--color-accent)', fontWeight: 500 }}>{r.rel}</span>
             <strong style={{ color: 'var(--color-text-primary)' }}>{r.target}</strong>
             <span style={{ color: 'var(--color-text-tertiary)', fontSize: '0.8rem', width: '100%' }}>basis: {r.basis}</span>
           </li>

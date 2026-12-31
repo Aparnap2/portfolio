@@ -288,3 +288,165 @@ export const deliverables = [
     ],
   },
 ];
+
+export const executionStages = [
+  {
+    step: '01',
+    id: 'intake',
+    name: 'Messy input ingestion',
+    maturity: 'Implemented',
+    detail:
+      'Accept PDFs, email attachments, Google Drive folders, WhatsApp photos, spreadsheets, and batch uploads through a durable queue.',
+    control: 'Idempotency key, content-hash deduplication, object storage retention, and per-tenant isolation.',
+    output: 'Queued intake envelope linked to the immutable raw file.',
+  },
+  {
+    step: '02',
+    id: 'routing',
+    name: 'OCR / VLM routing',
+    maturity: 'Conceptual',
+    detail:
+      'Route by document condition instead of sending every page to an expensive VLM: native text first, OCR for clean scans, layout-aware VLM only for complex tables or poor images.',
+    control: 'Per-provider concurrency limits, cost ceiling per document, and image-quality gate.',
+    output: 'Page-level layout and text representation tagged with processing path and cost.',
+  },
+  {
+    step: '03',
+    id: 'extraction',
+    name: 'Structured extraction',
+    maturity: 'Implemented',
+    detail:
+      'Extract schema-constrained fields where every value carries its type, source document, page number, bounding region, snippet, and confidence.',
+    control: 'Pydantic strict schema validation and Decimal-only monetary representation.',
+    output: 'Typed extraction record with field-level provenance.',
+  },
+  {
+    step: '04',
+    id: 'reconciliation',
+    name: 'Cross-document reconciliation',
+    maturity: 'Implemented',
+    detail:
+      'Match invoices against purchase orders, receipts, vendor master records, and bank transactions across multiple documents.',
+    control: 'Exact key matching, tolerance rules, partial-shipment tracking, and duplicate-invoice checks.',
+    output: 'Reconciled match set or structured discrepancy record.',
+  },
+  {
+    step: '05',
+    id: 'rules',
+    name: 'Deterministic business rules',
+    maturity: 'Implemented',
+    detail:
+      'Validate line-item sums, tax versus taxable amounts, currency consistency, date bounds, and accounting policy in plain code.',
+    control: 'No LLM arithmetic; hard fails halt posting and soft fails degrade to review.',
+    output: 'Pass/fail validation report with exact failing rules.',
+  },
+  {
+    step: '06',
+    id: 'agentic',
+    name: 'Agentic decision-making',
+    maturity: 'Conceptual',
+    detail:
+      'When a valid extraction fails to match, investigate: check alternate PO references, partial deliveries, legal entity aliases, and related emails.',
+    control: 'Read-only tool allowlist, bounded step budget, and evidence-cited hypotheses only.',
+    output: 'Resolution proposal or drafted missing-document request.',
+  },
+  {
+    step: '07',
+    id: 'execution',
+    name: 'Controlled execution',
+    maturity: 'Conceptual',
+    detail:
+      'Prepare draft bills in accounting software (e.g. QuickBooks Online), attach the original invoice and evidence, and route irreversible actions for human approval.',
+    control: 'Human approval gate for posting/payments/outbound requests; idempotent write keys.',
+    output: 'Draft external record + linked evidence package.',
+  },
+  {
+    step: '08',
+    id: 'verification',
+    name: 'Verification & recovery',
+    maturity: 'Implemented',
+    detail:
+      'Independently confirm the destination record exists in the expected state. Record the audit trail and recover failed jobs cleanly.',
+    control: 'Bounded retries with jitter, dead-letter queue (DLQ), replay, and post-action state check.',
+    output: 'Verified business outcome + exception report for anything still open.',
+  },
+];
+
+export const failureScenarios = [
+  {
+    id: 'api-fail',
+    label: 'External API fails',
+    symptom: 'Upstream accounting or OCR API returns 503 / timeout mid-workflow.',
+    response: 'Bounded exponential retry with jitter; per-provider circuit breaker pauses new calls without losing queued state.',
+    outcome: 'Resumes from checkpoint on recovery or parks in DLQ with alert — zero dropped documents.',
+  },
+  {
+    id: 'incomplete-doc',
+    label: 'Document is incomplete',
+    symptom: 'Missing page 2 of a PDF, cropped invoice total, or absent PO reference.',
+    response: 'Extraction halts automatic preparation; preserves what was verified and flags exact missing fields.',
+    outcome: 'Drafts a client follow-up request for human approval and tracks the pending response.',
+  },
+  {
+    id: 'invalid-model',
+    label: 'Model returns invalid output',
+    symptom: 'LLM emits malformed JSON, invented tax figure, or field without source span.',
+    response: 'Strict schema boundary and deterministic arithmetic check reject the payload immediately.',
+    outcome: 'Single bounded re-render or escalation to review — never silently written to books.',
+  },
+  {
+    id: 'queue-backup',
+    label: 'Queue backs up',
+    symptom: 'Month-end batch upload drops hundreds of multi-page PDFs at once.',
+    response: 'Durable queue applies backpressure, prioritizes urgent items, and enforces per-provider concurrency caps.',
+    outcome: 'Steady throughput with live queue-depth visibility and no cascading provider rate-limit failures.',
+  },
+  {
+    id: 'write-fail',
+    label: 'Accounting write fails',
+    symptom: 'Draft bill request succeeds with 200 OK or times out before confirmation.',
+    response: 'Never equate HTTP 200 with completed work; run an idempotent read-back verification against the destination system.',
+    outcome: 'Confirms exact state or safely replays without creating duplicate bills.',
+  },
+];
+
+export const routingStrategies = [
+  { condition: 'Digital PDF with embedded text', strategy: 'Native text extraction (lowest cost, highest precision).' },
+  { condition: 'Clean scanned invoice', strategy: 'Standard OCR + schema-constrained field validation.' },
+  { condition: 'Complex multi-column tables', strategy: 'Layout-aware OCR or VLM reconstruction (e.g. Docling / PaddleOCR-VL).' },
+  { condition: 'Handwritten notes or receipts', strategy: 'Specialized vision model + mandatory human review gate.' },
+  { condition: 'Multi-page document packet', strategy: 'Page-level processing with document-level reconciliation context.' },
+  { condition: 'Poor-quality / skewed scan', strategy: 'Image enhancement, alternate extraction pass, and escalation.' },
+];
+
+export const dashboardAreas = [
+  { area: 'Document inbox', shows: 'Received, processing, pending review, completed' },
+  { area: 'Processing health', shows: 'Queue depth, failures, latency, throughput' },
+  { area: 'Extraction quality', shows: 'Missing or uncertain fields flagged before posting' },
+  { area: 'Exceptions', shows: 'Exact rule or mismatch that stopped progression' },
+  { area: 'Unit cost', shows: 'Model + OCR + infra cost per processed outcome' },
+  { area: 'Recovery & DLQ', shows: 'Retried, recovered, and dead-lettered jobs' },
+  { area: 'Human review', shows: 'Pending approvals and recorded reviewer decisions' },
+  { area: 'Business output', shows: 'Draft bills prepared, reconciled items, open follow-ups' },
+];
+
+export const outcomeMetrics = [
+  'Field-level extraction accuracy',
+  'First-pass document success',
+  'Straight-through processing rate',
+  'Exception resolution rate',
+  'Cost per verified transaction',
+  'Human minutes remaining',
+  'End-to-end processing time',
+  'Rework & error rate',
+  'Failure recovery rate',
+  'Destination verification rate',
+];
+
+export const pilotRoadmap = [
+  { phase: 'Days 1–14', title: 'Find buyer & freeze workflow', deliverable: 'One defined bookkeeping/AP workflow, redacted sample batch, and pilot acceptance spec.' },
+  { phase: 'Days 15–35', title: 'Build document execution pipeline', deliverable: 'Intake, routing, provenance, deterministic validation, retries, and exception queue.' },
+  { phase: 'Days 36–55', title: 'Complete actual business work', deliverable: 'PO matching, vendor checks, accounting drafts, attachments, and state verification.' },
+  { phase: 'Days 56–70', title: 'Prove reliability & economics', deliverable: 'Fault-injection batch (outages, duplicates, corrupt PDFs) and cost-per-outcome report.' },
+  { phase: 'Days 71–90', title: 'Pilot & productize', deliverable: 'Controlled deployment, operating dashboard, runbooks, handover, and measured case study.' },
+];

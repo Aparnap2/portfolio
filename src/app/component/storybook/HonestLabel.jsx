@@ -1,17 +1,26 @@
 const styles = {
   Implemented: {
-    borderColor: 'rgba(52, 211, 153, 0.4)',
-    color: '#34d399',
+    borderColor: 'rgba(21, 128, 61, 0.35)',
+    color: 'var(--color-success)',
+    background: 'var(--color-success-dim)',
     label: 'Implemented in project',
   },
   Demonstration: {
-    borderColor: 'rgba(139, 156, 255, 0.4)',
-    color: '#8b9cff',
+    borderColor: 'rgba(29, 78, 216, 0.32)',
+    color: 'var(--color-accent)',
+    background: 'var(--color-accent-dim)',
     label: 'Demonstration',
   },
+  Illustrative: {
+    borderColor: 'rgba(29, 78, 216, 0.32)',
+    color: 'var(--color-accent)',
+    background: 'var(--color-accent-dim)',
+    label: 'Illustrative',
+  },
   Conceptual: {
-    borderColor: 'rgba(245, 181, 68, 0.4)',
-    color: '#f5b544',
+    borderColor: 'rgba(194, 65, 12, 0.35)',
+    color: 'var(--color-warning)',
+    background: 'var(--color-warning-dim)',
     label: 'Conceptual',
   },
 };
@@ -29,13 +38,13 @@ export default function HonestLabel({ kind, note }) {
         gap: '0.375rem',
         padding: '0.2rem 0.65rem',
         borderRadius: '999px',
-        fontSize: '0.72rem',
+        fontSize: '0.7rem',
         fontWeight: 700,
-        letterSpacing: '0.04em',
+        letterSpacing: '0.05em',
         textTransform: 'uppercase',
         border: `1px solid ${s.borderColor}`,
         color: s.color,
-        background: 'rgba(255,255,255,0.02)',
+        background: s.background,
         maxWidth: '100%',
       }}
     >

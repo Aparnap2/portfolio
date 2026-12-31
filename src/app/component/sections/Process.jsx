@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { deliverables, processStages } from '../../../data/blueprint.mjs';
+import { deliverables, pilotRoadmap, processStages } from '../../../data/blueprint.mjs';
 
 export default function Process({ showDeliverables = true, showPageLink = true }) {
   const [activeStep, setActiveStep] = useState(processStages[0].step);
@@ -49,6 +49,24 @@ export default function Process({ showDeliverables = true, showPageLink = true }
           <p>{activeStage.detail}</p>
         </article>
       </div>
+
+      {showDeliverables ? (
+        <details className="tech-details deliverables-block">
+          <summary>90-day pilot roadmap (Days 1–90)</summary>
+          <div className="tech-body">
+            <div className="matrix-grid">
+              {pilotRoadmap.map((row) => (
+                <div className="matrix-row" key={row.phase}>
+                  <span className="matrix-tool">{row.phase}</span>
+                  <span className="matrix-role">
+                    <strong>{row.title}:</strong> {row.deliverable}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      ) : null}
 
       {showDeliverables ? (
         <details className="tech-details deliverables-block">

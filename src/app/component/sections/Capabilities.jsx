@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, Bot, FileText, Network, Scale, Workflow } from 'lucide-react';
+import { routingStrategies } from '../../../data/blueprint.mjs';
 import { capabilities } from '../../../data/capabilities.mjs';
 
 const ICONS = {
@@ -98,6 +99,20 @@ export default function Capabilities() {
           </details>
         </article>
       </div>
+
+      <details className="tech-details routing-details">
+        <summary>Document condition → processing strategy (model routing)</summary>
+        <div className="tech-body">
+          <div className="matrix-grid">
+            {routingStrategies.map((row) => (
+              <div className="matrix-row" key={row.condition}>
+                <span className="matrix-tool">{row.condition}</span>
+                <span className="matrix-role">{row.strategy}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </details>
     </section>
   );
 }
